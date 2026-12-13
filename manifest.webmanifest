@@ -1,0 +1,17 @@
+{
+  "name": "Dulches FS",
+  "short_name": "Dulches FS",
+  "description": "Temporada 26/27 de Dulches FS: próximos partidos, resultados, clasificación y plantilla del senior y el juvenil.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff4f3",
+  "theme_color": "#c18080",
+  "icons": [
+    {"src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

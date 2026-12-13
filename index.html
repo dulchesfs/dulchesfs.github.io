@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dulches FS · Temporada 26/27</title>
+<meta name="theme-color" content="#c18080">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Dulches FS">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="claude:search" content="Web de la temporada 2026/27 de un club de fútbol sala con equipo senior y juvenil: próximo partido, resultados con crónica y galería de fotos de cada partido, clasificación, goleadores y plantilla con fichas de jugador. Estilo rosa y malva, pensada para el enlace de la bio de Instagram.">
 <style>
 @font-face{font-family:KC;src:url(fonts/kc-rg.woff2) format('woff2');font-weight:400;font-display:swap}
@@ -136,6 +144,13 @@ footer .crest{height:96px;margin:0 auto}
 footer .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0}
 footer .btns a{border:2px solid var(--white);color:var(--white);text-decoration:none;padding:8px 18px;border-radius:30px;text-transform:uppercase;font-weight:700}
 footer small{display:block;opacity:.85;font-size:14px}
+footer .btns button.inst{border:2px solid var(--white);background:var(--white);color:var(--rose);padding:8px 18px;border-radius:30px;text-transform:uppercase;font-weight:700}
+.inst-ov{position:fixed;inset:0;z-index:40;background:rgba(60,35,35,.55);display:none;align-items:flex-end;justify-content:center}
+.inst-ov.on{display:flex}
+.inst-ov .box{background:var(--bg);color:var(--ink);width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:22px 22px 30px;text-align:left}
+.inst-ov h3{font:italic 700 30px/1 KC;text-transform:uppercase;color:var(--rose);margin:0 0 12px}
+.inst-ov ol{margin:0 0 16px;padding-left:22px;line-height:1.45;font-size:17px}
+.inst-ov button{background:var(--grad);color:#fff;border-radius:30px;padding:10px 22px;font-weight:700;text-transform:uppercase}
 </style>
 <style>
 .vrail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px}
@@ -177,7 +192,7 @@ footer small{display:block;opacity:.85;font-size:14px}
 <div class="sponsor"><img src="img/ami.png" alt="Agencia Vinculada de Seguros e Inversiones A.M.I."><p>C/ Toba, 19, bajo · 02006 Albacete<br>Tel. 637 771 375 · <a href="https://www.segurosami.es" target="_blank" rel="noopener">segurosami.es</a></p></div>
 </section>
 <footer><img class="crest" src="img/crest-w.png" alt="Dulches FS">
-<div class="btns"><a href="https://www.instagram.com/dulchesfs/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@dulches.fs" target="_blank" rel="noopener">TikTok</a></div>
+<div class="btns"><a href="https://www.instagram.com/dulchesfs/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@dulches.fs" target="_blank" rel="noopener">TikTok</a><button class="inst" id="instBtn" hidden>📲 Instalar la app</button></div>
 <small>Resultados y clasificación: ProDeport (JDM Albacete), 13 de diciembre de 2026</small></footer>
 
 <style>
@@ -376,6 +391,30 @@ function openLB(src){$('#lbi').src=src;$('#lb').classList.add('on')}
 $('#lbx').onclick=()=>$('#lb').classList.remove('on');$('#lb').onclick=e=>{if(e.target.id==='lb')$('#lb').classList.remove('on')};
 addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#vlb').classList.contains('on')){closeV();return}if($('#lb').classList.contains('on'))$('#lb').classList.remove('on');else if($('#ov').classList.contains('on'))location.hash=$('#back').getAttribute('href')}});
 addEventListener('hashchange',route); route();
+</script>
+<div class="inst-ov" id="instOv" role="dialog" aria-label="Instalar la app"><div class="box"><h3>Instala la app</h3><ol id="instSteps"></ol><button id="instOk">Entendido</button></div></div>
+<script>
+(function(){
+ const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+ const btn=document.getElementById('instBtn'),ov=document.getElementById('instOv'),st=document.getElementById('instSteps');
+ const ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+ let ev=null;
+ if(!standalone&&location.hostname.endsWith('github.io'))btn.hidden=false;
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();ev=e;btn.hidden=false});
+ addEventListener('appinstalled',()=>{btn.hidden=true});
+ btn.addEventListener('click',async()=>{
+  if(ev){ev.prompt();await ev.userChoice;ev=null;return}
+  st.innerHTML=ios?'<li>Abre esta página en <b>Safari</b>.</li><li>Pulsa el botón <b>Compartir</b> (el cuadrado con la flecha hacia arriba).</li><li>Elige <b>Añadir a pantalla de inicio</b> y pulsa <b>Añadir</b>.</li>'
+   :'<li>Abre esta página en <b>Chrome</b>.</li><li>Pulsa los <b>tres puntos</b> de arriba a la derecha.</li><li>Elige <b>Instalar app</b> o <b>Añadir a pantalla de inicio</b>.</li>';
+  ov.classList.add('on')});
+ document.getElementById('instOk').onclick=()=>ov.classList.remove('on');
+ ov.addEventListener('click',e=>{if(e.target===ov)ov.classList.remove('on')});
+ if('serviceWorker' in navigator&&location.hostname.endsWith('github.io')){
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+ }
+ // Si la app lleva un rato en segundo plano, al volver se recarga para enseñar los datos nuevos.
+ let hid=0;document.addEventListener('visibilitychange',()=>{if(document.hidden)hid=Date.now();else if(hid&&Date.now()-hid>20*60*1000&&navigator.onLine)location.reload()});
+})();
 </script>
 </body>
 </html>
