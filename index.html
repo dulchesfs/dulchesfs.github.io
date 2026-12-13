@@ -115,7 +115,7 @@ tr.me .cr.sm{background:#fff;border-radius:50%;padding:2px}
 .uh .live::before{content:"";width:9px;height:9px;border-radius:50%;background:#fff;animation:blink 1.2s infinite}
 @keyframes blink{50%{opacity:.25}}
 .uh .hd .sub{font:400 30px/1 CS;color:var(--mauve)}
-.mq{overflow-x:auto;scrollbar-width:none;cursor:grab;touch-action:pan-y pinch-zoom;user-select:none;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mq{overflow-x:auto;scrollbar-width:none;cursor:grab;touch-action:pan-x pan-y pinch-zoom;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;user-select:none;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 .mq::-webkit-scrollbar{display:none}.mq.drag{cursor:grabbing}
 .mq .trk{display:flex;gap:12px;width:max-content}
 .ig img{pointer-events:none;-webkit-user-drag:none}
@@ -332,19 +332,20 @@ function playerView(t,id){
 const IG=[["Dg42dd-tifT","13 dic","Victoria del juvenil: 2-7 en Chinchilla"],["Dg46W_yDcy5","13 dic","Galería de la victoria del juvenil · J5"],["Dg2pARGNoxi","12 dic","Previa J5 juvenil: vuelve la liga con camiseta nueva"],["Dg2g24BtGrs","12 dic","Nueva piel. Mismo escudo. Misma pasión 🩷"],["Dg2r8x-tCCi","12 dic","Nuevo color, mismo muro: la azul del portero 💙"],["Dg2svAgNzGj","12 dic","El azul sienta de escándalo 💙"],["Dg2txYXNo9J","12 dic","Juntas al club y la foto se hace sola 📸"],["Dg2tgEwDQ7O","12 dic","Así les sienta a nuestros jugadores 🩷"]];
 const igc=IG.map((p,i)=>`<a class="ig" draggable="false" href="https://www.instagram.com/dulchesfs/p/${p[0]}/" target="_blank" rel="noopener"><img src="img/ig-${i}.jpg" alt="${esc(p[2])}"><div><b>${p[1]} · Instagram</b>${esc(p[2])}</div></a>`).join('');
 $('#trk').innerHTML=igc+igc.replace(/<a class="ig"/g,'<a class="ig" aria-hidden="true" tabindex="-1"');
-(function(){const m=document.querySelector('.mq'),t=$('#trk');let half=0,drag=false,moved=0,sx=0,sl=0,last=performance.now(),hold=0,pos=0;
+(function(){const m=document.querySelector('.mq'),t=$('#trk');let half=0,drag=false,moved=0,sx=0,sl=0,last=performance.now(),hold=0,pos=0,touching=false,mine=-1;
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
  const measure=()=>{half=t.scrollWidth/2+6};measure();addEventListener('resize',measure);
- const wrap=()=>{if(half){if(m.scrollLeft>=half)m.scrollLeft-=half;else if(m.scrollLeft<=0)m.scrollLeft+=half;}};
- function tick(now){const dt=Math.min(64,now-last);last=now;if(!drag&&now>hold&&!reduce){pos+=dt*0.04;const step=Math.floor(pos);if(step){m.scrollLeft+=step;pos-=step}}wrap();requestAnimationFrame(tick)}
+ const wrap=()=>{if(half){if(m.scrollLeft>=half)m.scrollLeft-=half;else if(m.scrollLeft<=0)m.scrollLeft+=half;}mine=m.scrollLeft};
+ function tick(now){const dt=Math.min(64,now-last);last=now;if(!drag&&!touching&&now>hold){if(!reduce){pos+=dt*0.04;const step=Math.floor(pos);if(step){m.scrollLeft+=step;pos-=step}}wrap()}requestAnimationFrame(tick)}
+ m.addEventListener('scroll',()=>{if(!drag&&Math.abs(m.scrollLeft-mine)>1)hold=Math.max(hold,performance.now()+1500)},{passive:true});
  requestAnimationFrame(tick);
  m.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;drag=true;moved=0;sx=e.clientX;sl=m.scrollLeft;m.classList.add('drag');m.setPointerCapture(e.pointerId)});
  m.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-sx;moved=Math.max(moved,Math.abs(dx));m.scrollLeft=sl-dx;const bf=m.scrollLeft;wrap();sl+=m.scrollLeft-bf});
  const end=()=>{if(!drag)return;drag=false;m.classList.remove('drag');hold=performance.now()+1500};
  m.addEventListener('pointerup',end);m.addEventListener('dragstart',e=>e.preventDefault());m.addEventListener('pointercancel',end);
  m.addEventListener('click',e=>{if(moved>6){e.preventDefault();e.stopPropagation();moved=0}},true);
- m.addEventListener('touchstart',()=>{hold=Infinity},{passive:true});m.addEventListener('touchend',()=>{hold=performance.now()+1500},{passive:true});
- m.addEventListener('mouseenter',()=>{if(!drag)hold=Infinity});m.addEventListener('mouseleave',()=>{if(!drag)hold=performance.now()+300});
+ m.addEventListener('touchstart',()=>{touching=true},{passive:true});const tend=()=>{touching=false;hold=performance.now()+1500};m.addEventListener('touchend',tend,{passive:true});m.addEventListener('touchcancel',tend,{passive:true});
+ m.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&!drag)hold=Infinity});m.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!drag)hold=performance.now()+300});
  m.addEventListener('wheel',()=>{hold=performance.now()+1500},{passive:true});
 })();
 const VD=[10, 27, 13, 25, 15, 9, 18, 15, 11, 27, 19];
