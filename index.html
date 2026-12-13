@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dulches FS · Temporada 26/27</title>
+<meta name="claude:search" content="Web de la temporada 2026/27 de un club de fútbol sala con equipo senior y juvenil: próximo partido, resultados con crónica y galería de fotos de cada partido, clasificación, goleadores y plantilla con fichas de jugador. Estilo rosa y malva, pensada para el enlace de la bio de Instagram.">
+<style>
+@font-face{font-family:KC;src:url(fonts/kc-rg.woff2) format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:KC;src:url(fonts/kc-bd.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:KC;src:url(fonts/kc-it.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:KC;src:url(fonts/kc-bdit.woff2) format('woff2');font-weight:700;font-style:italic;font-display:swap}
+@font-face{font-family:CS;src:url(fonts/cs.woff2) format('woff2');font-display:swap}
+@font-face{font-family:LC;src:url(fonts/lc.woff2) format('woff2');font-display:swap}
+/* Paleta del Behance: #ffe1e0 · #c18080 · #a07575 (sustituye al negro) */
+:root{--blush:#ffe1e0;--bg:#fff4f3;--rose:#c18080;--mauve:#a07575;--ink:#6e4a4a;--white:#fff;--grad:linear-gradient(140deg,#a07575,#c18080)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 19px/1.3 KC,'Arial Narrow',sans-serif;letter-spacing:.015em;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:linear-gradient(rgba(255,244,243,.5),var(--bg) 92%),url(img/pattern.jpg) center top/420px;padding:26px 0 6px;text-align:center}
+header .crest{width:118px;margin:0 auto}
+h1{font:italic 700 clamp(56px,17vw,118px)/.9 KC;color:var(--rose);text-transform:uppercase;margin-top:10px}
+h1 span{display:block;font:400 .5em/1 CS,cursive;text-transform:none;margin-top:-.18em;color:var(--mauve)}
+.sign{font-family:LC,cursive;font-size:23px;color:var(--rose);margin-top:4px}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;box-shadow:0 1px 0 rgba(160,117,117,.2)}
+nav.tabs .wrap{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+nav.tabs a{display:block;text-align:center;text-decoration:none;font:italic 700 26px KC;text-transform:uppercase;padding:8px;border-radius:12px;border:2px solid var(--rose);color:var(--rose)}
+nav.tabs a[aria-current=true]{background:var(--grad);border-color:transparent;color:var(--white)}
+</style>
+<header><div class="wrap"><img class="crest" src="img/crest.png" alt="Escudo de Dulches FS"><h1>Dulches FS</h1><p class="sign">Albacete · futsal</p></div></header>
+<nav class="tabs" aria-label="Equipos"><div class="wrap"><a href="#senior">Senior</a><a href="#juvenil">Juvenil</a></div></nav>
+
+<style>
+.comp{text-align:center;margin:14px 0 10px;text-transform:uppercase;color:var(--rose);font-weight:700;font-size:17px}
+.next{position:relative;overflow:hidden;background:var(--grad);color:var(--white);border-radius:20px;padding:22px 18px;text-align:center}
+.next::after{content:"";position:absolute;inset:0;background:url(img/pattern.jpg) center/300px;opacity:.12;mix-blend-mode:screen;pointer-events:none}
+.next .wm{position:absolute;right:-36px;bottom:-40px;width:180px;opacity:.16}
+.eyebrow{text-transform:uppercase;font-weight:700;color:var(--blush)}
+.next h2{font:italic 700 clamp(32px,9.5vw,52px)/.95 KC;text-transform:uppercase;margin:12px 0}
+.next h2 span{display:block}.next h2 em{display:block;font:400 .75em/.9 CS;text-transform:none;color:var(--blush)}
+.when{display:inline-block;background:var(--white);color:var(--mauve);font:italic 700 28px KC;text-transform:uppercase;padding:3px 16px;border-radius:9px;margin-bottom:8px}
+.small{font-size:17px}
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
+.kpis div{background:var(--white);border-radius:12px;padding:10px 2px;text-align:center}
+.kpis b{display:block;font:italic 700 clamp(24px,7.5vw,34px) KC;color:var(--rose);white-space:nowrap}.kpis span{font-size:13.5px;text-transform:uppercase}
+.ttl{font:italic 700 54px/.9 KC;text-transform:uppercase;color:var(--rose);margin:40px 0 18px}
+.ttl span{display:block;font:400 32px/.6 CS;text-transform:none;color:var(--mauve);margin-left:36px}
+.hint{font-size:16px;margin:-6px 0 10px}
+.rail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px;scrollbar-width:thin}
+.rail>*{scroll-snap-align:start;flex:0 0 78%;min-width:0}
+@media(min-width:560px){.rail>*{flex-basis:46%}}
+.mc{background:var(--white);border-radius:16px;padding:14px;text-align:center;display:flex;flex-direction:column;gap:6px;border:2px solid transparent;text-align:center;width:100%}
+.mc.play:hover,.mc.play:focus-visible{border-color:var(--rose)}
+.mc .lg{font-size:14.5px;text-transform:uppercase;color:var(--rose);font-weight:700}
+.mc .pb{font-size:14.5px}
+.mc .sc{display:flex;justify-content:center;gap:6px;margin:4px 0}
+.mc .sc b{font:italic 700 30px/1 KC;width:46px;padding:7px 0;border-radius:9px;background:var(--blush)}
+.mc .sc b.us{background:var(--grad);color:var(--white)}
+.mc .tm{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:16px;text-transform:uppercase;font-weight:700;line-height:1.1}
+.mc .res{align-self:center;font-size:14px;text-transform:uppercase;padding:3px 12px;border-radius:20px;background:var(--blush);font-weight:700}
+.mc .res.v{background:var(--rose);color:var(--white)}.mc .res.d{background:var(--mauve);color:var(--white)}
+.mc .pend{font:italic 700 26px KC;color:var(--rose);opacity:.6;margin:6px 0}
+.mc .cam{font-size:14px;color:var(--rose)}
+.rest{opacity:.6;justify-content:center}
+.tw{overflow-x:auto;background:var(--white);border-radius:14px}
+table{width:100%;border-collapse:collapse;font-size:17px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 4px;text-align:center;border-bottom:1px solid var(--bg)}
+th{color:var(--rose);text-transform:uppercase}td:nth-child(2),th:nth-child(2){text-align:left}
+tr.me{background:var(--grad);color:var(--white);font-weight:700}
+@media(max-width:480px){th:nth-child(n+4):nth-child(-n+6),td:nth-child(n+4):nth-child(-n+6){display:none}}
+.note{font-size:15.5px;opacity:.8;margin-top:8px}
+.podium{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:end}
+.podium button{position:relative;border-radius:16px;overflow:hidden;background:var(--white);text-align:center}
+.podium img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#fff}
+.podium .lab{position:absolute;left:0;right:0;bottom:0;padding:26px 4px 8px;background:linear-gradient(transparent,rgba(160,117,117,.95));color:var(--white)}
+.podium .lab b{display:block;font:italic 700 46px/1 KC}.podium .lab small{font-size:15px;text-transform:uppercase}
+.podium .p1 .lab b{font-size:60px}.podium .rk{position:absolute;top:6px;left:8px;font:italic 700 22px KC;color:var(--white);text-shadow:0 1px 4px rgba(110,74,74,.6)}
+.squad{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pc{position:relative;border-radius:16px;overflow:hidden;background:var(--blush);text-align:left;aspect-ratio:4/5}
+.pc img{width:100%;height:100%;object-fit:cover}
+.pc.cut{background:#fff}.pc.cut .num{color:var(--rose);text-shadow:none}.pc.cut.gk .num{color:var(--gk)}
+.pc.cut img{object-position:center top}
+.pc .ph{width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(rgba(193,128,128,.62),rgba(160,117,117,.82)),url(img/pattern.jpg) center/220px}
+.pc .ph img{width:55%;height:auto;opacity:.9}
+.pc .lab{position:absolute;left:0;right:0;bottom:0;padding:34px 10px 9px;background:linear-gradient(transparent,rgba(160,117,117,.96) 55%);color:var(--white)}
+.pc .num{position:absolute;top:6px;left:9px;font:italic 700 40px/1 KC;color:var(--white);text-shadow:0 1px 6px rgba(110,74,74,.55)}
+.pc b{display:block;text-transform:uppercase;font-size:19px;line-height:1.05}.pc small{font-size:14.5px}
+.staff{font-size:16px;margin-top:10px}
+.sttl{font:italic 700 30px KC;text-transform:uppercase;color:#1c1414;margin:22px 0 10px}
+.pc.co{background:#1c1414}.pc.co .lab{background:linear-gradient(transparent,rgba(20,14,14,.96) 55%)}.pc.co{outline:3px solid #1c1414;outline-offset:-3px}
+:root{--gk:#2f55b4;--gkgrad:linear-gradient(140deg,#1f3d8f,#3b6bd6)}
+.pc.gk .lab{background:linear-gradient(transparent,rgba(31,61,143,.95) 55%)}.pc.gk{outline:3px solid var(--gk);outline-offset:-3px}
+.gkt{position:absolute;top:10px;right:8px;background:var(--gkgrad);color:#fff;font-size:13px;text-transform:uppercase;font-weight:700;padding:2px 8px;border-radius:12px}
+.pf.gk .dn,.pf.gk h2{color:var(--gk)}.pf.gk img{outline:3px solid var(--gk)}
+.cr{display:block;width:46px;height:46px;object-fit:contain;margin:0 auto 4px}
+.cr.ini{display:grid;place-items:center;border-radius:50%;background:var(--blush);color:var(--mauve);font-weight:700;font-size:17px}
+.cr.sm{width:26px;height:26px;margin:0;flex:0 0 26px;font-size:12px}.tc{display:flex;align-items:center;gap:8px}
+tr.me .cr.sm{background:#fff;border-radius:50%;padding:2px}
+.cr.lg{width:72px;height:72px;margin:0 auto 6px}.cr.wb{width:88px;height:88px}
+.vs{display:flex;justify-content:center;gap:40px;margin-top:12px}.vs .cr{margin:0}
+.mh .cr.ini{background:rgba(255,255,255,.25);color:#fff}
+</style>
+<style>
+.uh{margin-top:18px}
+.uh .hd{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.uh .live{display:inline-flex;align-items:center;gap:7px;background:var(--grad);color:#fff;font:italic 700 22px KC;text-transform:uppercase;padding:4px 14px;border-radius:30px}
+.uh .live::before{content:"";width:9px;height:9px;border-radius:50%;background:#fff;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+.uh .hd .sub{font:400 30px/1 CS;color:var(--mauve)}
+.mq{overflow-x:auto;scrollbar-width:none;cursor:grab;touch-action:pan-y pinch-zoom;user-select:none;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mq::-webkit-scrollbar{display:none}.mq.drag{cursor:grabbing}
+.mq .trk{display:flex;gap:12px;width:max-content}
+.ig img{pointer-events:none;-webkit-user-drag:none}
+.ig{flex:0 0 200px;background:var(--white);border-radius:16px;overflow:hidden;text-decoration:none;color:var(--ink)}
+.ig img{width:200px;aspect-ratio:4/5;object-fit:cover}
+.ig div{padding:9px 11px 11px;font-size:15.5px;line-height:1.2}.ig b{display:block;color:var(--rose);font-size:13.5px;text-transform:uppercase;margin-bottom:2px}
+
+</style>
+<section class="wrap uh" aria-label="Última hora"><div class="hd"><span class="live">Última hora</span><span class="sub">en redes</span></div><div class="mq"><div class="trk" id="trk"></div></div></section>
+<main class="wrap" id="team"></main>
+
+<style>
+.sponsor{background:var(--white);border-radius:18px;text-align:center;padding:26px 18px}
+.sponsor img{width:min(100%,380px);margin:0 auto}.sponsor p{margin-top:12px}
+a{color:var(--rose)}
+footer{background:var(--grad);color:var(--white);text-align:center;padding:34px 16px;margin-top:44px}
+footer .crest{height:96px;margin:0 auto}
+footer .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0}
+footer .btns a{border:2px solid var(--white);color:var(--white);text-decoration:none;padding:8px 18px;border-radius:30px;text-transform:uppercase;font-weight:700}
+footer small{display:block;opacity:.85;font-size:14px}
+</style>
+<style>
+.vrail{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 12px}
+.vc{flex:0 0 72%;scroll-snap-align:start;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:var(--mauve)}
+@media(min-width:560px){.vc{flex-basis:46%}}
+.vc img{width:100%;height:100%;object-fit:cover}
+.vc::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(110,74,74,.85))}
+.vc .pl{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;z-index:1}
+.vc .pl::before{content:"";border-left:18px solid var(--rose);border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.vc .vt{position:absolute;left:12px;right:12px;bottom:9px;z-index:1;color:#fff;text-align:left;display:flex;justify-content:space-between;text-transform:uppercase;font-weight:700}
+.vlb video{max-width:100%;max-height:86vh;border-radius:12px;background:#000}
+</style>
+<section class="wrap" aria-label="Vídeos"><h3 class="ttl">Vídeos<span>jugadas y goles</span></h3><p class="hint">Desliza y toca un vídeo para verlo.</p><div class="vrail" id="vrail"></div></section>
+<style>
+.pal-hero{position:relative;border-radius:20px;overflow:hidden;background:var(--grad);color:#fff;display:grid;grid-template-columns:1fr 1fr;align-items:center}
+.pal-hero img{width:100%;height:100%;object-fit:cover;aspect-ratio:1}
+.pal-hero div{padding:18px}.pal-hero b{display:block;font:italic 700 64px/.9 KC}.pal-hero .st{font-size:34px;letter-spacing:4px;color:#fff}
+.pal-hero p{font-size:17px;margin-top:6px}
+.cup{background:var(--white);border-radius:20px;overflow:hidden;margin-top:14px}
+.cup .cv{position:relative}.cup .cv img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.cup .cv img{object-position:center 40%}
+.cup .cv img[src*="h25-cv"]{object-position:center 18%;aspect-ratio:16/10}
+.cup .cv .tag{position:absolute;left:12px;top:12px;background:var(--grad);color:#fff;font:italic 700 20px KC;padding:4px 12px;border-radius:30px;text-transform:uppercase}
+.cup .bd{padding:14px 16px 16px}
+.cup h4{font:italic 700 40px/.95 KC;text-transform:uppercase;color:var(--rose)}
+.cup h4 span{display:block;font:400 26px/1 CS;text-transform:none;color:var(--mauve);margin-top:2px}
+.cup p{font-size:18px;line-height:1.35;margin-top:8px}
+.cup .th{display:flex;gap:6px;overflow-x:auto;margin-top:12px;padding-bottom:4px}
+.cup .th button{flex:0 0 96px;height:96px;border-radius:10px;overflow:hidden}.cup .th img{width:100%;height:100%;object-fit:cover}
+.cup.b h4{font-size:32px}.cup.b .cv img{aspect-ratio:16/9}
+.cup .ig{display:inline-block;margin-top:10px;font-weight:700;text-transform:uppercase;font-size:15px}
+</style>
+<section class="wrap" aria-label="Palmarés"><h3 class="ttl">Palmarés<span>nuestra historia</span></h3>
+<div class="pal-hero"><img src="img/h-trofeos.jpg" alt="Trofeos del club en el banco donde empezó todo" loading="lazy"><div><span class="st">★★</span><b>2</b><p>Copas A con el juvenil: las dos estrellas del escudo.</p><p style="opacity:.85;font-size:15px">“Desde el banco donde empezó todo.”</p></div></div>
+<div id="cups"></div></section>
+<section class="wrap" aria-label="Palmarés juvenil" id="paljuv"><h3 class="ttl">Palmarés<span>juvenil</span></h3><div id="cupsj"></div></section>
+<section class="wrap" aria-label="Patrocinador">
+<h3 class="ttl">Sponsor</h3>
+<div class="sponsor"><img src="img/ami.png" alt="Agencia Vinculada de Seguros e Inversiones A.M.I."><p>C/ Toba, 19, bajo · 02006 Albacete<br>Tel. 637 771 375 · <a href="https://www.segurosami.es" target="_blank" rel="noopener">segurosami.es</a></p></div>
+</section>
+<footer><img class="crest" src="img/crest-w.png" alt="Dulches FS">
+<div class="btns"><a href="https://www.instagram.com/dulchesfs/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@dulches.fs" target="_blank" rel="noopener">TikTok</a></div>
+<small>Resultados y clasificación: ProDeport (JDM Albacete), 13 de diciembre de 2026</small></footer>
+
+<style>
+.ov{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;display:none}
+.ov.on{display:block}
+.ov .bar{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 0;box-shadow:0 1px 0 rgba(160,117,117,.2)}
+.ov .bar a{display:inline-block;text-decoration:none;font:italic 700 22px KC;text-transform:uppercase;padding:6px 14px;border-radius:10px;border:2px solid var(--rose)}
+.mh{background:var(--grad);color:var(--white);border-radius:20px;padding:20px 16px;text-align:center;margin-top:14px;position:relative;overflow:hidden}
+.mh .lg{text-transform:uppercase;font-weight:700;color:var(--blush);font-size:16px}
+.mh .row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:14px 0 8px}
+.mh .tn{font:italic 700 clamp(20px,6vw,30px)/1 KC;text-transform:uppercase}
+.mh .big{font:italic 700 clamp(46px,14vw,70px)/1 KC;white-space:nowrap}
+.mh .res{display:inline-block;background:var(--white);color:var(--mauve);font:italic 700 22px KC;text-transform:uppercase;padding:2px 14px;border-radius:8px}
+.goals{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.goals li button{background:var(--white);border-radius:30px;padding:6px 14px 6px 6px;display:flex;align-items:center;gap:8px;font-size:17px;text-transform:uppercase}
+.goals img{background:#fff}
+.goals img,.goals .ini{width:34px;height:34px;border-radius:50%;object-fit:cover}
+.goals .ini{display:grid;place-items:center;background:var(--blush);font-weight:700}
+.goals i{font-style:normal;background:var(--rose);color:var(--white);border-radius:12px;padding:0 8px;font-weight:700}
+.cron{background:var(--white);border-radius:16px;padding:18px;font-size:20px;line-height:1.4}
+.cron .flag{display:block;margin-top:10px;font-size:15.5px;color:var(--rose)}
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:560px){.gal{grid-template-columns:repeat(3,1fr)}}
+.gal button{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:4/5;background:var(--blush)}
+.gal button.wide{grid-column:1/-1;aspect-ratio:3/2}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal span{position:absolute;left:6px;bottom:6px;background:rgba(255,244,243,.92);border-radius:20px;padding:1px 9px;font-size:14px;text-transform:uppercase}
+.album{display:inline-block;margin-top:12px;font-weight:700;text-transform:uppercase}
+.empty{background:var(--white);border-radius:16px;padding:18px;text-align:center}
+.pf{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;margin-top:14px}
+.pf img,.pf .ph{background:#fff;width:150px;aspect-ratio:4/5;border-radius:16px;object-fit:cover;background:var(--blush)}
+.pf h2{font:italic 700 40px/.95 KC;text-transform:uppercase;color:var(--rose)}
+.pf .dn{font:italic 700 64px/1 KC;color:var(--mauve)}
+.stat{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px}
+.stat div{background:var(--white);border-radius:12px;padding:10px;text-align:center}.stat b{display:block;font:italic 700 34px KC;color:var(--rose)}.stat span{font-size:14px;text-transform:uppercase}
+.gj{list-style:none;display:grid;gap:6px}
+.gj li a{display:flex;justify-content:space-between;background:var(--white);border-radius:12px;padding:10px 14px;text-decoration:none;color:var(--ink)}
+.lb{position:fixed;inset:0;z-index:30;background:rgba(110,74,74,.94);display:none;place-items:center;padding:16px}
+.lb.on{display:grid}.lb img{max-height:86vh;border-radius:12px}
+.lb button{position:absolute;top:12px;right:14px;color:var(--white);font:700 34px KC}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Detalle"><div class="bar"><div class="wrap"><a id="back" href="#senior">← Volver</a></div></div><div class="wrap" id="ovb"></div><div style="height:40px"></div></div>
+<div class="lb vlb" id="vlb" role="dialog" aria-modal="true" aria-label="Vídeo"><button id="vlbx" aria-label="Cerrar">×</button><video id="vv" controls playsinline preload="none"></video></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto"><button id="lbx" aria-label="Cerrar">×</button><img id="lbi" alt=""></div>
+
+<script>
+const ALB={lac:"https://adobe.ly/3Xbv8CO",dav:"https://adobe.ly/3VnwGt3",per:"https://adobe.ly/4BYqYOF",chi:"https://drive.google.com/drive/folders/1zkYbrgMyPik6F4s_vGCdJsR42D_GNS07"};
+// p: [id, dorsal, nombre, apodo, foto, PJ oficiales]
+const T={
+senior:{name:"Senior",comp:"Fútbol sala fin de semana · Liga · Grupo A",me:"Dulches FS",pos:"2º",of:9,pts:12,g:4,e:0,d:1,gf:33,gc:12,
+ staff:[["Francisco Alcantud","Paco","s-c-paco"],["Pedro Fernández","","s-c-pedro"],["Agustín García","","s-c-agustin"],["Daniel Moreno","","s-c-daniel"]],
+ next:{j:7,date:"Sáb 19 dic",home:true,rival:"Barcelo United",rpos:1,rpts:13},
+ players:[["murad","1","Murad Ettaouil","","s-murad",5,1],["pablo","5","Pablo González","","",4],["urko","7","Urko Puche","","s-urko",3],["mohamed","8","Mohamed Benhammou","","s-mohammed",5],["mfernandez","9","Marcos Fernández","Rubio","s-marcos-rubio",5],["aiman","10","Aiman Enab","","s-aiman",2],["iker","11","Iker Triana","","s-iker-triana",4],["jesus","13","Jesús González","","s-jesus",2],["mgarcia","18","Marcos García","Marcola","s-marcos-garcia",5],["alberto","20","Alberto González","","",3],["alfonso","90","Alfonso Cifuentes","","s-alfonso",4],["mario","22","Mario García","","s-mario",4],["garvi","92","Marcos Garvi","","s-marcos-garvi",5]],
+ matches:[
+ {j:1,date:"Sáb 24 oct",time:"18:10",venue:"Pab. Universitario 2",home:false,rival:"V Faustino",gf:13,gc:1,goals:{garvi:5,mgarcia:2,aiman:2,mario:2,mohamed:1,mfernandez:1},
+  cron:"Estreno de liga a lo grande. Desde el primer minuto el equipo fue a por el partido y el balón apenas salió del campo rival. Marcos Garvi se llevó la noche con cinco goles, la manita para empezar la temporada, y detrás llegaron los dobletes de Marcos García, Aiman y Mario, más los tantos de Mohamed y Marcos Fernández. Trece goles entre seis jugadores distintos para arrancar. 🩷🖤"},
+ {j:2,date:"Dom 8 nov",time:"09:15",venue:"Pab. Vereda",home:true,rival:"Nottingham Miedo FS",gf:3,gc:2,goals:{urko:1,mohamed:1,garvi:1},
+  cron:"Partido serio durante muchos minutos, con el control y el marcador de nuestro lado gracias a los goles de Urko, Mohamed y Marcos Garvi. En el tramo final se nos complicó más de la cuenta y tocó apretar los dientes para cerrar el 3-2. Tres puntos de los que se ganan sufriendo, y valen lo mismo."},
+ {j:3,date:"Sáb 14 nov",time:"19:00",venue:"Lepanto",home:false,rival:"DB Perú",gf:4,gc:1,goals:{mgarcia:3,mario:1},album:"per",photos:[["s-j3-0",""],["s-j3-1","mgarcia"],["s-j3-2","mario"],["s-j3-3","iker"],["s-j3-4","mgarcia"],["s-j3-5","mario"]],
+  cron:"Menos rotaciones y más cabeza. Fuimos pocos, tocó repartir esfuerzos y el equipo respondió de principio a fin. Marcos García firmó un hat-trick para dejar el partido encarrilado y Mario puso el cuarto. Partidazo de los que hacen grupo."},
+ {j:4,date:"Dom 22 nov",time:"12:00",venue:"Pab. Universitario 1",home:true,rival:"Inter Alba FS",gf:6,gc:7,goals:{mgarcia:2,alfonso:2,mfernandez:1,iker:1},
+  cron:"Primera derrota de la temporada en un partidazo de mucho nivel. Arrancamos fríos y encajamos dos seguidos, pero el equipo nunca dejó de remar: dobletes de Marcos García y Alfonso, más los goles de Marcos Fernández e Iker, para meternos en un partido que se decidió por detalles. Duele, pero deja claro que podemos competir con cualquiera."},
+ {j:5,date:"Sáb 28 nov",time:"20:20",venue:"Lepanto",home:false,rival:"Avenida FS",gf:7,gc:1,goals:{urko:2,mario:2,mgarcia:1,alberto:1,garvi:1},
+  cron:"Respuesta inmediata después de la derrota. Fuimos superiores de principio a fin, con buen juego y gol. Urko y Mario hicieron doblete, y Marcos García, Alberto y Marcos Garvi completaron el 1-7. Seguimos arriba en la tabla y ahora toca descanso antes de recibir al líder."},
+ {j:6,date:"Dom 13 dic",rest:true},
+ {j:7,date:"Sáb 19 dic",home:true,rival:"Barcelo United"},{j:8,date:"Dom 10 ene",home:false,rival:"Deportivo Albacete FS"},{j:9,date:"Sáb 16 ene",home:true,rival:"Raspa Fútbol Sala"}],
+ table:[["Barcelo United",5,4,1,0,22,8,13],["Dulches FS",5,4,0,1,33,12,12],["Deportivo Albacete FS",4,2,1,1,18,11,7],["Nottingham Miedo FS",5,2,1,2,17,19,7],["Inter Alba FS",4,2,1,1,17,14,7],["DB Perú",5,2,0,3,7,18,6],["Avenida FS",4,1,0,3,13,19,3],["Raspa Fútbol Sala",4,0,1,3,9,17,1],["V Faustino",4,0,1,3,9,27,1]],
+ tnote:""},
+juvenil:{name:"Juvenil",comp:"Juvenil · 1ª fase de liga · Grupo A",me:"Dulches FS",pos:"3º",of:10,pts:9,g:3,e:0,d:1,gf:22,gc:17,
+ staff:[["Giselle da Silva","","j-c-giselle","Entrenadora"],["Alfonso Cifuentes","","j-c-alfonso","Entrenador"],["Daniel Moreno","","s-c-daniel"]],
+ next:{j:6,date:"Dom 20 dic",home:true,rival:"Víboras FS",rpos:1,rpts:12},
+ players:[["omar","6","Omar Álvarez","","j-omar.webp",4,1],["jbezares","34","Jesús Bezares","Mini","j-mini.webp",4],["cebrian","10","Alejandro Cebrián","","j-cebrian.webp",3],["alvaro","80","Álvaro Díaz","","j-alvaro.webp",4],["jgarcia","25","Jesús García","","j-jesus.webp",4],["hugo","11","Hugo González","Curro","j-curro.webp",4],["lucas","77","Lucas González","","j-lucas.webp",4],["landete","5","Rafael Landete","","j-landete.webp",3],["juanata","4","Juan Atanasio Martínez","Juanata","j-juanata.webp",4],["david","7","David Moreno","","j-david.webp",4],["moya","19","Alejandro Moya","","j-moya.webp",4],["josemi","1","José Miguel Román","Josemi","j-josemi.webp",4,1]],
+ matches:[
+ {j:1,date:"Sáb 7 nov",time:"18:15",venue:"Pab. Vereda",home:false,rival:"Lacasitos FS",gf:6,gc:5,goals:{lucas:3,alvaro:2,juanata:1},album:"lac",photos:[["j-j1-0",""],["j-j1-1","alvaro"],["j-j1-2","juanata"],["j-j1-3","alvaro"],["j-j1-4","lucas"],["j-j1-5","juanata"]],
+  cron:"Primera victoria de la temporada, y sufrida hasta el último segundo. Lucas se echó el equipo a la espalda con un hat-trick, Álvaro sumó dos y Juanata puso el otro. Partido para aprender, resistir y sumar de tres. 🖤"},
+ {j:2,date:"Dom 15 nov",time:"13:00",venue:"Pab. Vereda",home:true,rival:"Leonardo Da Vinci FS",gf:7,gc:3,goals:{alvaro:2,cebrian:1,david:1,hugo:1,juanata:1,landete:1},album:"dav",photos:[["j-j2-0","",1],["j-j2-1",""],["j-j2-2","alvaro"],["j-j2-3","cebrian"],["j-j2-4","lucas"],["j-j2-5","juanata"]],
+  cron:"Triunfo trabajado en el que tocó saber dónde mejorar y acabar imponiéndose por calidad. Álvaro repitió doblete y el resto de goles se los repartieron Cebrián, David, Curro, Juanata y Landete: siete goles y seis goleadores distintos. Buena señal."},
+ {j:3,date:"Sáb 21 nov",time:"17:20",venue:"Pab. Feria",home:false,rival:"Tolven FS Café Noir",gf:3,gc:6,goals:{cebrian:2,david:1},
+  cron:"No estuvimos. Nos ganaron en todas las líneas, faltó chispa y bajamos los brazos antes de tiempo, cuando el partido pedía lo contrario. Los goles de Cebrián (2) y David no bastaron. Toca autocrítica, levantarse juntos y volver con otra cara."},
+ {j:4,date:"Dom 29 nov",time:"11:50",venue:"Pab. Vereda",home:true,rival:"Acyda Clinisalud",gf:6,gc:3,goals:{cebrian:4,david:1,lucas:1},
+  cron:"Partido trabajado ante un rival que supo hacer daño, pero en la segunda parte nos hicimos más grandes. La noche fue de Cebrián, que firmó un póker, y David y Lucas completaron el 6-3. Vamos cogiendo ritmo y juego."},
+ {j:5,date:"Sáb 12 dic",time:"20:20",venue:"Juan de Toledo 1",home:false,rival:"CD Chinchilla Zafiro",gf:7,gc:2,unofficial:true,goals:{cebrian:3,jbezares:1,alvaro:1,lucas:1,juanata:1},album:"chi",photos:[["j-j5-0","",1],["j-j5-1",""],["j-j5-3","lucas"],["j-j5-4","lucas"],["j-j5-2","",1],["j-j5-5","",1]],
+  cron:"Estreno de la nueva equipación con victoria. Arrancamos con calma y por momentos costó generar ocasiones claras, pero el equipo jugó bien y supo resolverlo. Cebrián volvió a marcar tres, y Mini, Álvaro, Lucas y Juanata completaron el 2-7. Seguimos dando pasos adelante. 🩷"},
+ {j:6,date:"Dom 20 dic",home:true,rival:"Víboras FS"},{j:7,date:"Sáb 16 ene",home:true,rival:"Mandanga United"},{j:8,date:"Dom 24 ene",home:false,rival:"Deportivo Escolapios FS"},{j:9,date:"Sáb 30 ene",home:true,rival:"CL Spot FS"}],
+ table:[["Víboras FS",4,4,0,0,37,7,12],["Tolven FS Café Noir",4,3,1,0,28,11,10],["Dulches FS",4,3,0,1,22,17,9],["Mandanga United",4,2,1,1,17,7,7],["CL Spot FS",4,2,0,2,12,26,6],["Lacasitos FS",4,1,1,2,16,18,4],["Deportivo Escolapios FS",4,1,1,2,13,15,4],["CD Chinchilla Zafiro",4,1,0,3,19,25,3],["Acyda Clinisalud",4,1,0,3,9,29,3],["Leonardo Da Vinci FS",4,0,0,4,8,26,0]],
+ tnote:"Tabla oficial hasta la jornada 4 (falta el acta del 2-7 en Chinchilla). Los 4 primeros de cada grupo pasan a 1ª División juvenil."}
+};
+const CR={"Dulches FS":"crest","Barcelo United":"e-barcelo","Deportivo Albacete FS":"e-depalbacete","Inter Alba FS":"e-interalba","DB Perú":"e-dbperu","Avenida FS":"e-avenida","Raspa Fútbol Sala":"e-raspa","V Faustino":"e-faustino","Nottingham Miedo FS":"e-nottingham",
+"Víboras FS":"e-viboras","Tolven FS Café Noir":"e-tolven","Mandanga United":"e-mandanga","CL Spot FS":"e-clspot","Lacasitos FS":"e-lacasitos","Deportivo Escolapios FS":"e-escolapios","CD Chinchilla Zafiro":"e-chinchilla","Acyda Clinisalud":"e-acyda","Leonardo Da Vinci FS":"e-leonardo"};
+const crest=(n,c)=>CR[n]?`<img class="cr ${c||''}" src="img/${/(wb|lt)/.test(c||'')?(CR[n]==='crest'?'crest-w':CR[n]+'-l'):CR[n]}.png" alt="Escudo de ${n}">`:`<span class="cr ini ${c||''}">${n.split(' ').map(w=>w[0]).join('').slice(0,2)}</span>`;
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const P=(t,id)=>T[t].players.find(p=>p[0]===id);
+const short=p=>p[3]||p[2].split(' ').slice(0,2).join(' ');
+const goalsOf=(t,id)=>T[t].matches.filter(m=>m.goals&&m.goals[id]).map(m=>[m,m.goals[id]]);
+const tot=(t,id)=>goalsOf(t,id).reduce((a,x)=>a+x[1],0);
+const res=m=>m.gf>m.gc?['v','Victoria']:m.gf<m.gc?['d','Derrota']:['e','Empate'];
+const score=m=>m.home?[m.gf,m.gc]:[m.gc,m.gf];
+const names=(t,m)=>m.home?[T[t].me,m.rival]:[m.rival,T[t].me];
+const img=(f,alt,cls)=>f?`<img src="img/${f.startsWith('p-')?f:(f.includes('-j')?f:'p-'+f)}.jpg" alt="${esc(alt)}" loading="lazy"${cls?` class="${cls}"`:''}>`:'';
+const pimg=(p)=>p[4]?`<img src="img/p-${phf(p[4])}" alt="${esc(p[2])}" loading="lazy">`:`<div class="ph"><img src="img/crest-w.png" alt=""></div>`;
+const phf=f=>f.includes('.')?f:f+'.jpg';
+const ttl=(a,b)=>`<h3 class="ttl">${a}<span>${b}</span></h3>`;
+
+function teamView(t){
+ const d=T[t],n=d.next,[h,a]=n.home?[d.me,n.rival]:[n.rival,d.me];
+ let s=`<p class="comp">${d.comp}</p>
+ <article class="next"><img class="wm" src="img/crest-w.png" alt=""><div class="eyebrow">Próximo partido · Jornada ${n.j}</div>
+ <div class="vs">${crest(h,"lg wb")}${crest(a,"lg wb")}</div><h2><span>${h}</span><em>vs</em><span>${a}</span></h2><div class="when">${n.date}</div>
+ <div class="small">Hora y pabellón por confirmar</div><div class="small">${esc(n.rival)}: ${n.rpos}º con ${n.rpts} puntos</div></article>
+ <div class="kpis">${[[d.pos,'de '+d.of],[d.pts,'puntos'],[`${d.g}-${d.e}-${d.d}`,'V · E · D'],[d.gf,'goles a favor'],[d.gc,'en contra']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`;
+ if(t==='juvenil') s+=`<p class="note">Datos oficiales hasta la J4, más el 2-7 de la J5 (pendiente de acta).</p>`;
+ s+=ttl('Partidos','calendario')+`<p class="hint">Desliza y toca un partido para ver su crónica${''} y fotos.</p><div class="rail">`;
+ for(const m of d.matches){
+  if(m.rest){s+=`<div class="mc rest"><div class="lg">Jornada ${m.j}</div><div class="pend">Descanso</div><div class="pb">${m.date}</div></div>`;continue}
+  const [h,a]=names(t,m);
+  if(m.gf==null){s+=`<div class="mc"><div class="lg">Liga · J${m.j}</div><div class="pb">${m.date} · hora por confirmar</div><div class="pend">vs</div><div class="tm"><span>${crest(h)}${h}</span><span>${crest(a)}${a}</span></div></div>`;continue}
+  const [x,y]=score(m),[c,l]=res(m),us=m.home?0:1;
+  s+=`<a class="mc play" href="#${t}-j${m.j}" style="text-decoration:none;color:inherit"><div class="lg">Liga · J${m.j}</div><div class="pb">${m.date} · ${m.venue}</div>
+  <div class="sc"><b class="${us===0?'us':''}">${x}</b><b class="${us===1?'us':''}">${y}</b></div><div class="tm"><span>${crest(h)}${h}</span><span>${crest(a)}${a}</span></div>
+  <span class="res ${c}">${l}</span><span class="cam">${m.photos?'📸 Crónica y galería':'Leer crónica'} →</span></a>`;
+ }
+ s+=`</div>`+ttl('Clasificación','liga')+`<div class="tw"><table><thead><tr><th>#</th><th>Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>Pts</th></tr></thead><tbody>`+
+  d.table.map((r,i)=>`<tr${r[0]===d.me?' class="me"':''}><td>${i+1}</td><td><span class="tc">${crest(r[0],'sm')}${r[0]}</span></td>${r.slice(1,7).map(v=>`<td>${v}</td>`).join('')}<td><b>${r[7]}</b></td></tr>`).join('')+`</tbody></table></div>`;
+ if(d.tnote) s+=`<p class="note">${d.tnote}</p>`;
+ const top=d.players.map(p=>[p,tot(t,p[0])]).sort((a,b)=>b[1]-a[1]).slice(0,3);
+ s+=ttl('Goleadores','pichichi')+`<div class="podium">${[top[1],top[0],top[2]].map((x,i)=>`<button onclick="location.hash='${t}-p-${x[0][0]}'" class="p${[2,1,3][i]}">${pimg(x[0])}<span class="rk">${[2,1,3][i]}º</span><span class="lab"><b>${x[1]}</b><small>${short(x[0])}</small></span></button>`).join('')}</div>`;
+ s+=ttl('Plantilla','26/27')+`<div class="squad">`+[...d.players].sort((a,b)=>(a[1]===''?999:+a[1])-(b[1]===''?999:+b[1])).map(p=>{const g=tot(t,p[0]);return `<button class="pc${p[6]?' gk':''}${(p[4]||'').endsWith('.webp')?' cut':''}" onclick="location.hash='${t}-p-${p[0]}'">${pimg(p)}<span class="num">${p[1]||''}</span><span class="lab"><b>${esc(p[3]||p[2])}</b><small>${p[3]?esc(p[2])+' · ':''}${g} ${g===1?'gol':'goles'}</small></span></button>`}).join('')+`</div><h4 class="sttl">Cuerpo técnico</h4><div class="squad">${d.staff.map(c=>`<div class="pc co"><img src="img/p-${c[2]}.jpg" alt="${esc(c[0])}" loading="lazy"><span class="lab"><b>${esc(c[1]||c[0])}</b><small>${c[1]?esc(c[0])+' · ':''}${c[3]||'Cuerpo técnico'}</small></span></div>`).join('')}</div>`;
+  return s;
+}
+function matchView(t,j){
+ const d=T[t],m=d.matches.find(x=>x.j===j); if(!m||m.gf==null) return null;
+ const [h,a]=names(t,m),[x,y]=score(m),[c,l]=res(m);
+ let s=`<div class="mh"><div class="lg">${d.name} · Liga · Jornada ${m.j}</div><div class="row"><div class="tn">${crest(h,"lg lt")}${h}</div><div class="big">${x} - ${y}</div><div class="tn">${crest(a,"lg lt")}${a}</div></div>
+ <span class="res">${l}</span><div class="small" style="margin-top:8px">${m.date} · ${m.time} · ${m.venue}</div></div>`;
+ s+=ttl('Goles','dulches')+`<ul class="goals">`+Object.entries(m.goals).sort((a,b)=>b[1]-a[1]).map(([id,g])=>{const p=P(t,id);return `<li><button onclick="location.hash='${t}-p-${id}'">${p[4]?`<img src="img/p-${phf(p[4])}" alt="">`:`<span class="ini">${p[1]}</span>`}${esc(short(p))}${g>1?` <i>×${g}</i>`:''}</button></li>`}).join('')+`</ul>`;
+ s+=ttl('Crónica','del partido')+`<div class="cron">${esc(m.cron)}${m.unofficial?'<span class="flag">Goles según el club: ProDeport aún no ha publicado el acta.</span>':''}</div>`;
+ s+=ttl('Galería','de fotos');
+ if(m.photos){ s+=`<div class="gal">`+m.photos.map(([f,id,w])=>{const p=id&&P(t,id);return `<button class="${w?'wide':''}" onclick="openLB('img/${f}.jpg')">${`<img src="img/${f}.jpg" alt="${p?esc(p[2]):'Foto del partido'}" loading="lazy">`}${p?`<span>${esc(short(p))}</span>`:''}</button>`}).join('')+`</div><a class="album" href="${ALB[m.album]}" target="_blank" rel="noopener">Ver el álbum completo →</a>`; }
+ else s+=`<div class="empty">No hay fotos de este partido.</div>`;
+ return s;
+}
+function playerView(t,id){
+ const d=T[t],p=P(t,id); if(!p) return null; const gl=goalsOf(t,id),g=tot(t,id);
+ const ph=[]; d.matches.forEach(m=>(m.photos||[]).forEach(f=>{if(f[1]===id) ph.push([f[0],m])}));
+ let s=`<div class="pf${p[6]?' gk':''}">${p[4]?`<img src="img/p-${phf(p[4])}" alt="${esc(p[2])}">`:`<div class="ph"></div>`}<div><div class="dn">${p[1]||'–'}</div><h2>${esc(p[3]||p[2])}</h2>${p[3]?`<div>${esc(p[2])}</div>`:''}<div class="small">${p[6]?'Portero · ':''}${d.name} · Dulches FS</div></div></div>
+ <div class="stat"><div><b>${p[5]}</b><span>${t==='juvenil'?'Partidos (J1-J4)':'Partidos'}</span></div><div><b>${g}</b><span>Goles</span></div><div><b>${gl.length}</b><span>Partidos marcando</span></div></div>`;
+ if(t==='juvenil') s+=`<p class="note">Partidos oficiales hasta la J4. Los goles incluyen la J5.</p>`;
+ s+=ttl('Sus goles','jornada a jornada')+(gl.length?`<ul class="gj">`+gl.map(([m,n])=>`<li><a href="#${t}-j${m.j}"><span>J${m.j} · vs ${esc(m.rival)}</span><b>${n} ${n===1?'gol':'goles'} →</b></a></li>`).join('')+`</ul>`:`<div class="empty">Todavía sin goles esta temporada.</div>`);
+ if(ph.length) s+=ttl('En la galería','fotos')+`<div class="gal">`+ph.map(([f,m])=>`<button onclick="openLB('img/${f}.jpg')"><img src="img/${f}.jpg" alt="${esc(p[2])}" loading="lazy"><span>J${m.j}</span></button>`).join('')+`</div>`;
+ return s;
+}
+const IG=[["Dg42dd-tifT","13 dic","Victoria del juvenil: 2-7 en Chinchilla"],["Dg46W_yDcy5","13 dic","Galería de la victoria del juvenil · J5"],["Dg2pARGNoxi","12 dic","Previa J5 juvenil: vuelve la liga con camiseta nueva"],["Dg2g24BtGrs","12 dic","Nueva piel. Mismo escudo. Misma pasión 🩷"],["Dg2r8x-tCCi","12 dic","Nuevo color, mismo muro: la azul del portero 💙"],["Dg2svAgNzGj","12 dic","El azul sienta de escándalo 💙"],["Dg2txYXNo9J","12 dic","Juntas al club y la foto se hace sola 📸"],["Dg2tgEwDQ7O","12 dic","Así les sienta a nuestros jugadores 🩷"]];
+const igc=IG.map((p,i)=>`<a class="ig" draggable="false" href="https://www.instagram.com/dulchesfs/p/${p[0]}/" target="_blank" rel="noopener"><img src="img/ig-${i}.jpg" alt="${esc(p[2])}"><div><b>${p[1]} · Instagram</b>${esc(p[2])}</div></a>`).join('');
+$('#trk').innerHTML=igc+igc.replace(/<a class="ig"/g,'<a class="ig" aria-hidden="true" tabindex="-1"');
+(function(){const m=document.querySelector('.mq'),t=$('#trk');let half=0,drag=false,moved=0,sx=0,sl=0,last=performance.now(),hold=0,pos=0;
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const measure=()=>{half=t.scrollWidth/2+6};measure();addEventListener('resize',measure);
+ const wrap=()=>{if(half){if(m.scrollLeft>=half)m.scrollLeft-=half;else if(m.scrollLeft<=0)m.scrollLeft+=half;}};
+ function tick(now){const dt=Math.min(64,now-last);last=now;if(!drag&&now>hold&&!reduce){pos+=dt*0.04;const step=Math.floor(pos);if(step){m.scrollLeft+=step;pos-=step}}wrap();requestAnimationFrame(tick)}
+ requestAnimationFrame(tick);
+ m.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;drag=true;moved=0;sx=e.clientX;sl=m.scrollLeft;m.classList.add('drag');m.setPointerCapture(e.pointerId)});
+ m.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-sx;moved=Math.max(moved,Math.abs(dx));m.scrollLeft=sl-dx;const bf=m.scrollLeft;wrap();sl+=m.scrollLeft-bf});
+ const end=()=>{if(!drag)return;drag=false;m.classList.remove('drag');hold=performance.now()+1500};
+ m.addEventListener('pointerup',end);m.addEventListener('dragstart',e=>e.preventDefault());m.addEventListener('pointercancel',end);
+ m.addEventListener('click',e=>{if(moved>6){e.preventDefault();e.stopPropagation();moved=0}},true);
+ m.addEventListener('touchstart',()=>{hold=Infinity},{passive:true});m.addEventListener('touchend',()=>{hold=performance.now()+1500},{passive:true});
+ m.addEventListener('mouseenter',()=>{if(!drag)hold=Infinity});m.addEventListener('mouseleave',()=>{if(!drag)hold=performance.now()+300});
+ m.addEventListener('wheel',()=>{hold=performance.now()+1500},{passive:true});
+})();
+const VD=[10, 27, 13, 25, 15, 9, 18, 15, 11, 27, 19];
+$('#vrail').innerHTML=VD.map((d,i)=>{const n=String(i+1).padStart(2,'0');return `<button class="vc" onclick="openV('${n}')"><img src="vid/v${n}.jpg" alt="Vídeo ${i+1}" loading="lazy"><span class="pl"></span><span class="vt"><span></span><span>0:${String(d).padStart(2,'0')}</span></span></button>`}).join('');
+function openV(n){const v=$('#vv');v.src='vid/v'+n+'.mp4';v.poster='vid/v'+n+'.jpg';$('#vlb').classList.add('on');v.play().catch(()=>{})}
+function closeV(){const v=$('#vv');v.pause();v.removeAttribute('src');v.load();$('#vlb').classList.remove('on')}
+$('#vlbx').onclick=closeV;$('#vlb').onclick=e=>{if(e.target.id==='vlb')closeV()};
+const CUPS=[
+ {cls:"",tag:"★ 1ª estrella",t:"Copa A",sub:"temporada 23/24 · mayo 2024",cv:"h24-cv",ph:["h24-0","h24-1","h24-2","h24-3","h24-4","h24-5"],ig:"C7esbkyKzL_",
+  p:"El primer año y la primera copa. Aquel juvenil, el grupo de amigos que hoy forma el senior, ganó la Copa A y puso la primera estrella en el escudo."},
+ {cls:"",tag:"★ 2ª estrella",t:"Copa A",sub:"temporada 24/25 · mayo 2025",cv:"h25-cv",ph:["h25-0","h25-1","h25-2","h25-3","h25-4","h25-5"],ig:"DJ4LTEZKnUr",
+  p:"“Cuánto estábamos esperando este momento.” Segunda Copa A seguida con el mismo juvenil, bicampeones, y la segunda estrella para el escudo."},
+ {cls:"b",tag:"🏆 Campeones",t:"Copa B",sub:"temporada 25/26 · mayo 2026",cv:"h26-cv",ph:["h26-0","h26-1","h26-2","h26-3","h26-4","h26-5","h26-6"],ig:"DYt6wXXMUDI",
+  p:"El nuevo juvenil, en el año de debut de la mayoría, cerró la temporada levantando la Copa B."}];
+const cupHTML=c=>`<article class="cup ${c.cls}"><div class="cv"><img src="img/${c.cv}.jpg" alt="${c.t} ${c.sub}" loading="lazy"><span class="tag">${c.tag}</span></div><div class="bd"><h4>${c.t}<span>${c.sub}</span></h4><p>${c.p}</p><div class="th">${c.ph.map(f=>`<button onclick="openLB('img/${f}.jpg')"><img src="img/${f}.jpg" alt="Foto de la ${c.t}" loading="lazy"></button>`).join('')}</div><a class="ig" href="https://www.instagram.com/dulchesfs/p/${c.ig}/" target="_blank" rel="noopener">Ver en Instagram →</a></div></article>`;
+$('#cups').innerHTML=CUPS.filter(c=>c.cls!=='b').map(cupHTML).join('');
+$('#cupsj').innerHTML=CUPS.filter(c=>c.cls==='b').map(cupHTML).join('');
+function route(){
+ const hsh=location.hash.slice(1); const mm=hsh.match(/^(senior|juvenil)(?:-j(\d+)|-p-([a-z]+))?$/); const t=mm?mm[1]:'senior';
+ $('#team').innerHTML=teamView(t);
+ document.querySelector('section[aria-label="Palmarés"]').hidden=(t==='juvenil'); $('#paljuv').hidden=(t!=='juvenil');
+ document.querySelectorAll('nav.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+t));
+ let ov=null; if(mm&&mm[2]) ov=matchView(t,+mm[2]); else if(mm&&mm[3]) ov=playerView(t,mm[3]);
+ const o=$('#ov'); if(ov){$('#ovb').innerHTML=ov; $('#back').href='#'+t; o.classList.add('on'); o.scrollTop=0; document.body.style.overflow='hidden';}
+ else {o.classList.remove('on'); document.body.style.overflow='';}
+}
+function openLB(src){$('#lbi').src=src;$('#lb').classList.add('on')}
+$('#lbx').onclick=()=>$('#lb').classList.remove('on');$('#lb').onclick=e=>{if(e.target.id==='lb')$('#lb').classList.remove('on')};
+addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#vlb').classList.contains('on')){closeV();return}if($('#lb').classList.contains('on'))$('#lb').classList.remove('on');else if($('#ov').classList.contains('on'))location.hash=$('#back').getAttribute('href')}});
+addEventListener('hashchange',route); route();
+</script>
+</body>
+</html>
