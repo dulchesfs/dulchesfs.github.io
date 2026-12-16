@@ -258,6 +258,9 @@ tr.lk{cursor:pointer}
 .mvo input{position:absolute;opacity:0}.mvo:has(input:checked){background:var(--grad);color:#fff;font-weight:700}
 .mvo img,.mvo .ph,.mvrow img,.mvrow .ph{width:42px;height:42px;border-radius:50%;object-fit:cover;flex:none;background:#fff}
 .mvo .ph,.mvrow .ph{background:var(--rose)}
+.pc.mvw{outline:4px solid #d4a72c;outline-offset:-4px;box-shadow:0 0 0 2px #f3d77a,0 4px 16px rgba(212,167,44,.55)}
+.pc.mvw.gk{outline-color:#d4a72c}
+.mvbd{position:absolute;top:6px;right:6px;z-index:2;background:linear-gradient(135deg,#f6dd8b,#d4a72c);color:#5a4210;font:700 12px/1 KC,sans-serif;text-transform:uppercase;padding:5px 8px;border-radius:20px;box-shadow:0 1px 4px rgba(0,0,0,.3)}
 .mvb{display:block;margin:6px auto 0;background:var(--grad);color:#fff;border-radius:30px;padding:10px 26px;font-weight:700;text-transform:uppercase;font-size:17px}.mvb:disabled{opacity:.45}
 .mvr{display:grid;gap:8px;margin-top:10px}.mvrow{display:flex;align-items:center;gap:10px}.mvrow.me .mvbar span{font-weight:700}
 .mvbar{flex:1;position:relative;background:var(--bg);border-radius:10px;height:34px;overflow:hidden}.mvbar i{position:absolute;left:0;top:0;bottom:0;background:var(--blush);border-radius:10px}.mvbar span{position:relative;z-index:1;display:block;line-height:34px;padding-left:10px;text-transform:uppercase;font-size:15px;white-space:nowrap}
@@ -411,12 +414,15 @@ function teamView(t){
  s+=topHTML(t);
  const top=d.players.map(p=>[p,tot(t,p[0])]).sort((a,b)=>b[1]-a[1]).slice(0,3);
  s+=ttl('Goleadores','pichichi')+`<div class="podium">${[top[1],top[0],top[2]].map((x,i)=>`<button onclick="location.hash='${t}-p-${x[0][0]}'" class="p${[2,1,3][i]}">${pimg(x[0])}<span class="rk">${[2,1,3][i]}º</span><span class="lab"><b>${x[1]}</b><small>${short(x[0])}</small></span></button>`).join('')}</div>`;
- s+=ttl('Plantilla','26/27')+`<div class="squad">`+[...d.players].sort((a,b)=>(a[1]===''?999:+a[1])-(b[1]===''?999:+b[1])).map(p=>{const g=tot(t,p[0]);return `<button class="pc${p[6]?' gk':''}${(p[4]||'').endsWith('.webp')?' cut':''}" onclick="location.hash='${t}-p-${p[0]}'">${pimg(p)}<span class="num">${p[1]||''}</span><span class="lab"><b>${esc(p[3]||p[2])}</b><small>${p[3]?esc(p[2])+' · ':''}${g} ${g===1?'gol':'goles'}</small></span></button>`}).join('')+`</div><h4 class="sttl">Cuerpo técnico</h4><div class="squad">${d.staff.map(c=>`<div class="pc co"><img src="img/p-${c[2]}.jpg" alt="${esc(c[0])}" loading="lazy"><span class="lab"><b>${esc(c[1]||c[0])}</b><small>${c[1]?esc(c[0])+' · ':''}${c[3]||'Cuerpo técnico'}</small></span></div>`).join('')}</div>`;
+ s+=ttl('Plantilla','26/27')+`<div class="squad">`+[...d.players].sort((a,b)=>(a[1]===''?999:+a[1])-(b[1]===''?999:+b[1])).map(p=>{const g=tot(t,p[0]);return `<button class="pc${p[6]?' gk':''}${(p[4]||'').endsWith('.webp')?' cut':''}${mvW(t,p[0])?' mvw':''}" onclick="location.hash='${t}-p-${p[0]}'">${mvW(t,p[0])?'<span class="mvbd">🏆 MVP J'+mvLast(t)+'</span>':''}${pimg(p)}<span class="num">${p[1]||''}</span><span class="lab"><b>${esc(p[3]||p[2])}</b><small>${p[3]?esc(p[2])+' · ':''}${g} ${g===1?'gol':'goles'}</small></span></button>`}).join('')+`</div><h4 class="sttl">Cuerpo técnico</h4><div class="squad">${d.staff.map(c=>`<div class="pc co"><img src="img/p-${c[2]}.jpg" alt="${esc(c[0])}" loading="lazy"><span class="lab"><b>${esc(c[1]||c[0])}</b><small>${c[1]?esc(c[0])+' · ':''}${c[3]||'Cuerpo técnico'}</small></span></div>`).join('')}</div>`;
   return s;
 }
-const VT={};/* votaciones MVP: "senior-j7":1 abierta, 2 cerrada */
+const VT={};/* MV: ganador/es de cada votación cerrada, p.ej. "senior-j4":["garvi"] */
+const MV={};
+const mvLast=t=>{let j=0;for(const k in MV){const m=k.match(/^(.+)-j(\d+)$/);if(m&&m[1]===t&&+m[2]>j)j=+m[2]}return j};/* votaciones MVP: "senior-j7":1 abierta, 2 cerrada */
 const MVA='https://abacus.jasoncameron.dev',MVN='dulchesfs-mvp-2627',mvk=(t,j,id)=>t+'-j'+j+'-'+id;
 const mvGet=k=>fetch(MVA+'/get/'+MVN+'/'+k).then(r=>r.ok?r.json().then(d=>d.value||0):0).catch(()=>-1);
+const mvW=(t,id)=>{const j=mvLast(t);return j&&(MV[t+'-j'+j]||[]).includes(id)};
 function mvView(t,j){const st=VT[t+'-j'+j];if(!st)return'';const d=T[t],id0=t+'-j'+j;let mine='';try{mine=localStorage.getItem('mvp-'+id0)||''}catch(e){}
  const box=ttl('MVP','del partido')+'<div class="mvp" id="mvp" data-t="'+t+'" data-j="'+j+'"></div>';setTimeout(()=>mvDraw(t,j),0);return box}
 async function mvDraw(t,j){const el=document.getElementById('mvp');if(!el)return;const d=T[t],st=VT[t+'-j'+j];let mine='';try{mine=localStorage.getItem('mvp-'+t+'-j'+j)||''}catch(e){}
