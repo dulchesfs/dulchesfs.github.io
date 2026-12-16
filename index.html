@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dulches FS · Temporada 26/27</title>
 <meta name="theme-color" content="#c18080">
+<script>/* modo noche: auto = móvil en oscuro o de 20:30 a 7:00 */
+(function(){function pref(){try{return localStorage.getItem('dk')||'auto'}catch(e){return'auto'}}
+function night(){var d=new Date(),m=d.getHours()*60+d.getMinutes();return m>=1230||m<420}
+function dark(){var p=pref();if(p==='on')return true;if(p==='off')return false;return night()||(window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches)}
+window.dkApply=function(){var d=dark();document.documentElement.classList.toggle('dk',d);var m=document.querySelector('meta[name=theme-color]');if(m)m.content=d?'#171010':'#c18080';var b=document.getElementById('dkBtn');if(b){var p=pref();b.textContent=p==='on'?'🌙 Noche':p==='off'?'☀️ Día':'🌓 Auto'}};
+window.dkCycle=function(){var p=pref(),n=p==='auto'?'on':p==='on'?'off':'auto';try{localStorage.setItem('dk',n)}catch(e){}dkApply()};
+dkApply();setInterval(dkApply,60000);if(window.matchMedia)try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',dkApply)}catch(e){}
+document.addEventListener('DOMContentLoaded',dkApply)})();
+</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
@@ -21,7 +30,7 @@
 @font-face{font-family:CS;src:url(fonts/cs.woff2) format('woff2');font-display:swap}
 @font-face{font-family:LC;src:url(fonts/lc.woff2) format('woff2');font-display:swap}
 /* Paleta del Behance: #ffe1e0 · #c18080 · #a07575 (sustituye al negro) */
-:root{--blush:#ffe1e0;--bg:#fff4f3;--rose:#c18080;--mauve:#a07575;--ink:#6e4a4a;--white:#fff;--grad:linear-gradient(140deg,#a07575,#c18080)}
+:root{--on:#fff;--ttl:#1c1414;--blush:#ffe1e0;--bg:#fff4f3;--rose:#c18080;--mauve:#a07575;--ink:#6e4a4a;--white:#fff;--grad:linear-gradient(140deg,#a07575,#c18080)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:var(--bg);color:var(--ink);font:400 19px/1.3 KC,'Arial Narrow',sans-serif;letter-spacing:.015em;-webkit-font-smoothing:antialiased}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -46,14 +55,14 @@ h1 span{display:block;font:400 .5em/1 CS,cursive;text-transform:none;margin-top:
 nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;box-shadow:0 1px 0 rgba(160,117,117,.2)}
 nav.tabs .wrap{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 nav.tabs a{display:block;text-align:center;text-decoration:none;font:italic 700 26px KC;text-transform:uppercase;padding:8px;border-radius:12px;border:2px solid var(--rose);color:var(--rose)}
-nav.tabs a[aria-current=true]{background:var(--grad);border-color:transparent;color:var(--white)}
+nav.tabs a[aria-current=true]{background:var(--grad);border-color:transparent;color:var(--on)}
 </style>
 <header><div class="wrap"><img class="crest" src="img/crest.png" alt="Escudo de Dulches FS"><h1>Dulches FS</h1><p class="sign">Albacete · futsal</p></div></header>
 <nav class="tabs" aria-label="Equipos"><div class="wrap"><a href="#senior">Senior</a><a href="#juvenil">Juvenil</a></div></nav>
 
 <style>
 .comp{text-align:center;margin:14px 0 10px;text-transform:uppercase;color:var(--rose);font-weight:700;font-size:17px}
-.next{position:relative;overflow:hidden;background:var(--grad);color:var(--white);border-radius:20px;padding:22px 18px;text-align:center}
+.next{position:relative;overflow:hidden;background:var(--grad);color:var(--on);border-radius:20px;padding:22px 18px;text-align:center}
 .next::after{content:"";position:absolute;inset:0;background:url(img/pattern.jpg) center/300px;opacity:.12;mix-blend-mode:screen;pointer-events:none}
 .next .wm{position:absolute;right:-36px;bottom:-40px;width:180px;opacity:.16}
 .eyebrow{text-transform:uppercase;font-weight:700;color:var(--blush)}
@@ -76,10 +85,10 @@ nav.tabs a[aria-current=true]{background:var(--grad);border-color:transparent;co
 .mc .pb{font-size:14.5px}
 .mc .sc{display:flex;justify-content:center;gap:6px;margin:4px 0}
 .mc .sc b{font:italic 700 30px/1 KC;width:46px;padding:7px 0;border-radius:9px;background:var(--blush)}
-.mc .sc b.us{background:var(--grad);color:var(--white)}
+.mc .sc b.us{background:var(--grad);color:var(--on)}
 .mc .tm{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:16px;text-transform:uppercase;font-weight:700;line-height:1.1}
 .mc .res{align-self:center;font-size:14px;text-transform:uppercase;padding:3px 12px;border-radius:20px;background:var(--blush);font-weight:700}
-.mc .res.v{background:var(--rose);color:var(--white)}.mc .res.d{background:var(--mauve);color:var(--white)}
+.mc .res.v{background:var(--rose);color:var(--on)}.mc .res.d{background:var(--mauve);color:var(--on)}
 .mc .pend{font:italic 700 26px KC;color:var(--rose);opacity:.6;margin:6px 0}
 .mc .cam{font-size:14px;color:var(--rose)}
 .rest{opacity:.6;justify-content:center}
@@ -87,16 +96,16 @@ nav.tabs a[aria-current=true]{background:var(--grad);border-color:transparent;co
 table{width:100%;border-collapse:collapse;font-size:17px;font-variant-numeric:tabular-nums}
 th,td{padding:9px 4px;text-align:center;border-bottom:1px solid var(--bg)}
 th{color:var(--rose);text-transform:uppercase}td:nth-child(2),th:nth-child(2){text-align:left}
-tr.me{background:var(--grad);color:var(--white);font-weight:700}
+tr.me{background:var(--grad);color:var(--on);font-weight:700}
 @media(max-width:480px){table:not(.sqt):not(.tg) th:nth-child(n+4):nth-child(-n+6),table:not(.sqt):not(.tg) td:nth-child(n+4):nth-child(-n+6){display:none}}
 .tg td:nth-child(3),.tg th:nth-child(3){text-align:left}.tg td:nth-child(4),.tg th:nth-child(4){width:48px}.tg{font-size:16px}
 .note{font-size:15.5px;opacity:.8;margin-top:8px}
 .podium{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;align-items:end}
 .podium button{position:relative;border-radius:16px;overflow:hidden;background:var(--white);text-align:center}
 .podium img{width:100%;aspect-ratio:4/5;object-fit:cover;background:#fff}
-.podium .lab{position:absolute;left:0;right:0;bottom:0;padding:26px 4px 8px;background:linear-gradient(transparent,rgba(160,117,117,.95));color:var(--white)}
+.podium .lab{position:absolute;left:0;right:0;bottom:0;padding:26px 4px 8px;background:linear-gradient(transparent,rgba(160,117,117,.95));color:var(--on)}
 .podium .lab b{display:block;font:italic 700 46px/1 KC}.podium .lab small{font-size:15px;text-transform:uppercase}
-.podium .p1 .lab b{font-size:60px}.podium .rk{position:absolute;top:6px;left:8px;font:italic 700 22px KC;color:var(--white);text-shadow:0 1px 4px rgba(110,74,74,.6)}
+.podium .p1 .lab b{font-size:60px}.podium .rk{position:absolute;top:6px;left:8px;font:italic 700 22px KC;color:var(--on);text-shadow:0 1px 4px rgba(110,74,74,.6)}
 .squad{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .pc{position:relative;border-radius:16px;overflow:hidden;background:var(--blush);text-align:left;aspect-ratio:4/5}
 .pc img{width:100%;height:100%;object-fit:cover}
@@ -104,11 +113,11 @@ tr.me{background:var(--grad);color:var(--white);font-weight:700}
 .pc.cut img{object-position:center top}
 .pc .ph{width:100%;height:100%;display:grid;place-items:center;background:linear-gradient(rgba(193,128,128,.62),rgba(160,117,117,.82)),url(img/pattern.jpg) center/220px}
 .pc .ph img{width:55%;height:auto;opacity:.9}
-.pc .lab{position:absolute;left:0;right:0;bottom:0;padding:34px 10px 9px;background:linear-gradient(transparent,rgba(160,117,117,.96) 55%);color:var(--white)}
-.pc .num{position:absolute;top:6px;left:9px;font:italic 700 40px/1 KC;color:var(--white);text-shadow:0 1px 6px rgba(110,74,74,.55)}
+.pc .lab{position:absolute;left:0;right:0;bottom:0;padding:34px 10px 9px;background:linear-gradient(transparent,rgba(160,117,117,.96) 55%);color:var(--on)}
+.pc .num{position:absolute;top:6px;left:9px;font:italic 700 40px/1 KC;color:var(--on);text-shadow:0 1px 6px rgba(110,74,74,.55)}
 .pc b{display:block;text-transform:uppercase;font-size:19px;line-height:1.05}.pc small{font-size:14.5px}
 .staff{font-size:16px;margin-top:10px}
-.sttl{font:italic 700 30px KC;text-transform:uppercase;color:#1c1414;margin:22px 0 10px}
+.sttl{font:italic 700 30px KC;text-transform:uppercase;color:var(--ttl);margin:22px 0 10px}
 .pc.co{background:#1c1414}.pc.co .lab{background:linear-gradient(transparent,rgba(20,14,14,.96) 55%)}.pc.co{outline:3px solid #1c1414;outline-offset:-3px}
 :root{--gk:#2f55b4;--gkgrad:linear-gradient(140deg,#1f3d8f,#3b6bd6)}
 .pc.gk .lab{background:linear-gradient(transparent,rgba(31,61,143,.95) 55%)}.pc.gk{outline:3px solid var(--gk);outline-offset:-3px}
@@ -145,12 +154,12 @@ tr.me .cr.sm{background:#fff;border-radius:50%;padding:2px}
 .sponsor{background:var(--white);border-radius:18px;text-align:center;padding:26px 18px}
 .sponsor img{width:min(100%,380px);margin:0 auto}.sponsor p{margin-top:12px}
 a{color:var(--rose)}
-footer{background:var(--grad);color:var(--white);text-align:center;padding:34px 16px;margin-top:44px}
+footer{background:var(--grad);color:var(--on);text-align:center;padding:34px 16px;margin-top:44px}
 footer .crest{height:96px;margin:0 auto}
 footer .btns{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0}
-footer .btns a{border:2px solid var(--white);color:var(--white);text-decoration:none;padding:8px 18px;border-radius:30px;text-transform:uppercase;font-weight:700}
+footer .btns a{border:2px solid var(--white);color:var(--on);text-decoration:none;padding:8px 18px;border-radius:30px;text-transform:uppercase;font-weight:700}
 footer small{display:block;opacity:.85;font-size:14px}
-footer .btns button.inst,footer .btns button#pushBtn{border:2px solid var(--white);background:var(--white);color:var(--rose);padding:8px 18px;border-radius:30px;text-transform:uppercase;font-weight:700}
+footer .btns button.inst,footer .btns button#pushBtn,footer .btns button#dkBtn{border:2px solid var(--white);background:var(--white);color:var(--rose);padding:8px 18px;border-radius:30px;text-transform:uppercase;font-weight:700}
 .inst-ov{position:fixed;inset:0;z-index:40;background:rgba(60,35,35,.55);display:none;align-items:flex-end;justify-content:center}
 .inst-ov.on{display:flex}
 .inst-ov .box{background:var(--bg);color:var(--ink);width:100%;max-width:480px;border-radius:22px 22px 0 0;padding:22px 22px 30px;text-align:left}
@@ -198,14 +207,14 @@ footer .btns button.inst,footer .btns button#pushBtn{border:2px solid var(--whit
 <div class="sponsor"><img src="img/ami.png" alt="Agencia Vinculada de Seguros e Inversiones A.M.I."><p>C/ Toba, 19, bajo · 02006 Albacete<br>Tel. 637 771 375 · <a href="https://www.segurosami.es" target="_blank" rel="noopener">segurosami.es</a></p></div>
 </section>
 <footer><img class="crest" src="img/crest-w.png" alt="Dulches FS">
-<div class="btns"><a href="https://www.instagram.com/dulchesfs/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@dulches.fs" target="_blank" rel="noopener">TikTok</a><button class="inst" id="instBtn" hidden>📲 Instalar la app</button><button class="inst" id="pushBtn" hidden>🔔 Activar avisos</button></div>
+<div class="btns"><a href="https://www.instagram.com/dulchesfs/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@dulches.fs" target="_blank" rel="noopener">TikTok</a><button class="inst" id="instBtn" hidden>📲 Instalar la app</button><button class="inst" id="pushBtn" hidden>🔔 Activar avisos</button><button class="inst" id="dkBtn" onclick="dkCycle()">🌓 Auto</button></div>
 <small>Resultados y clasificación: ProDeport (JDM Albacete), 16 de diciembre de 2026</small></footer>
 
 <style>
 .jsel{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 12px;margin:0 -2px}
 .jsel::-webkit-scrollbar{display:none}
 .jsel button{flex:0 0 auto;min-width:52px;padding:8px 12px;border-radius:12px;border:2px solid var(--rose);color:var(--rose);font:italic 700 20px/1 KC;text-transform:uppercase;background:var(--white)}
-.jsel button.on{background:var(--grad);color:var(--white);border-color:transparent}
+.jsel button.on{background:var(--grad);color:var(--on);border-color:transparent}
 .jsel button.cur:not(.on){box-shadow:inset 0 -4px 0 var(--blush)}
 .jp{display:none}.jp.on{display:block}
 .jp .jd{font-size:14.5px;text-transform:uppercase;color:var(--mauve);font-weight:700;margin:0 0 8px}
@@ -223,7 +232,7 @@ footer .btns button.inst,footer .btns button#pushBtn{border:2px solid var(--whit
 td a.tl{display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none}
 td a.tl::after{content:"›";color:var(--rose);font-weight:700;margin-left:2px}
 tr.lk{cursor:pointer}
-.th{background:var(--grad);color:var(--white);border-radius:20px;padding:22px 16px;text-align:center}
+.th{background:var(--grad);color:var(--on);border-radius:20px;padding:22px 16px;text-align:center}
 .th .cr{width:96px;height:96px;margin:0 auto 10px}
 .th h2{font:italic 700 44px/.95 KC;text-transform:uppercase;margin:0}
 .th .k{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:14px}
@@ -235,12 +244,12 @@ tr.lk{cursor:pointer}
 .sqt th{font-size:13px;text-transform:uppercase;color:var(--mauve)}
 .sqt td.n{font:italic 700 20px/1 KC;color:var(--rose);width:42px}
 .sqt td.c,.sqt th.c{text-align:center;width:46px;padding-left:2px;padding-right:2px}.sqt td:nth-child(2){text-align:left;word-break:break-word}
-.rvl{display:inline-block;margin-top:10px;color:var(--white);font-weight:700;text-transform:uppercase;font-size:14px;border:2px solid rgba(255,255,255,.8);border-radius:20px;padding:5px 14px;text-decoration:none;position:relative;z-index:1}
+.rvl{display:inline-block;margin-top:10px;color:var(--on);font-weight:700;text-transform:uppercase;font-size:14px;border:2px solid rgba(255,255,255,.8);border-radius:20px;padding:5px 14px;text-decoration:none;position:relative;z-index:1}
 .ov{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;display:none}
 .ov.on{display:block}
 .ov .bar{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 0;box-shadow:0 1px 0 rgba(160,117,117,.2)}
 .ov .bar a{display:inline-block;text-decoration:none;font:italic 700 22px KC;text-transform:uppercase;padding:6px 14px;border-radius:10px;border:2px solid var(--rose)}
-.mh{background:var(--grad);color:var(--white);border-radius:20px;padding:20px 16px;text-align:center;margin-top:14px;position:relative;overflow:hidden}
+.mh{background:var(--grad);color:var(--on);border-radius:20px;padding:20px 16px;text-align:center;margin-top:14px;position:relative;overflow:hidden}
 .mh .lg{text-transform:uppercase;font-weight:700;color:var(--blush);font-size:16px}
 .mh .row{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;margin:14px 0 8px}
 .mh .tn{font:italic 700 clamp(20px,6vw,30px)/1 KC;text-transform:uppercase}
@@ -251,7 +260,7 @@ tr.lk{cursor:pointer}
 .goals img{background:#fff}
 .goals img,.goals .ini{width:34px;height:34px;border-radius:50%;object-fit:cover}
 .goals .ini{display:grid;place-items:center;background:var(--blush);font-weight:700}
-.goals i{font-style:normal;background:var(--rose);color:var(--white);border-radius:12px;padding:0 8px;font-weight:700}
+.goals i{font-style:normal;background:var(--rose);color:var(--on);border-radius:12px;padding:0 8px;font-weight:700}
 .mvp{background:var(--white);border-radius:16px;padding:14px}
 .mvl{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:10px 0}
 .mvo{position:relative;display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:14px;padding:6px 10px 6px 6px;cursor:pointer;font-size:16px;text-transform:uppercase;line-height:1.1}
@@ -265,6 +274,14 @@ tr.lk{cursor:pointer}
 .mvr{display:grid;gap:8px;margin-top:10px}.mvrow{display:flex;align-items:center;gap:10px}.mvrow.me .mvbar span{font-weight:700}
 .mvbar{flex:1;position:relative;background:var(--bg);border-radius:10px;height:34px;overflow:hidden}.mvbar i{position:absolute;left:0;top:0;bottom:0;background:var(--blush);border-radius:10px}.mvbar span{position:relative;z-index:1;display:block;line-height:34px;padding-left:10px;text-transform:uppercase;font-size:15px;white-space:nowrap}
 .mvrow b{min-width:22px;text-align:right}.mvtag{margin:6px auto 0;display:inline-block;background:var(--grad);color:#fff;border-radius:30px;padding:3px 12px;font-size:13px;text-transform:uppercase;font-weight:700}
+.mvo .ph,.mvrow .ph{display:grid;place-items:center;overflow:hidden}
+.mvo .ph img,.mvrow .ph img{background:none;width:62%;height:auto;opacity:.85;border-radius:0}
+html.dk{--ttl:#ffe1e0;--white:#241818;--bg:#171010;--blush:#2f2020;--ink:#f6dede;--mauve:#d9a8a8;--rose:#c98a8a;--grad:linear-gradient(140deg,#8d6262,#b87474);color-scheme:dark}
+html.dk body{background:#171010}
+html.dk .pc.cut,html.dk .goals img,html.dk .podium img,html.dk .pf img,html.dk .mvo img,html.dk .mvrow img{background:#2a1c1c}
+html.dk .mvo .ph,html.dk .mvrow .ph,html.dk .goals .ini{background:#3a2626}
+html.dk .mvo .ph img,html.dk .mvrow .ph img{background:none}
+
 .cron{background:var(--white);border-radius:16px;padding:18px;font-size:20px;line-height:1.4}
 .cron .flag{display:block;margin-top:10px;font-size:15.5px;color:var(--rose)}
 .gal{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
@@ -291,7 +308,7 @@ tr.lk{cursor:pointer}
 .gm .cols{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}.gm .cols h5{margin:10px 0 4px;font:700 14px/1.1 KC;text-transform:uppercase;color:var(--rose)}.gm .cols ul{list-style:none;margin:0;padding:0;font-size:14px;line-height:1.35}.gm .cols li{padding:2px 0}.gm .cols li b{color:var(--ink)}.gm .nt{font-size:12.5px;color:var(--mauve);margin:10px 0 0}.gm .src{display:block;text-align:center;margin-top:14px;font-size:13px;color:var(--rose)}
 .lb{position:fixed;inset:0;z-index:30;background:rgba(110,74,74,.94);display:none;place-items:center;padding:16px}
 .lb.on{display:grid}.lb img{max-height:86vh;border-radius:12px}
-.lb button{position:absolute;top:12px;right:14px;color:var(--white);font:700 34px KC}
+.lb button{position:absolute;top:12px;right:14px;color:var(--on);font:700 34px KC}
 </style>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Detalle"><div class="bar"><div class="wrap"><a id="back" href="#senior">← Volver</a></div></div><div class="wrap" id="ovb"></div><div style="height:40px"></div></div>
 <div class="lb vlb" id="vlb" role="dialog" aria-modal="true" aria-label="Vídeo"><button id="vlbx" aria-label="Cerrar">×</button><video id="vv" controls playsinline preload="none"></video></div>
