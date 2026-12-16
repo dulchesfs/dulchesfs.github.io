@@ -29,7 +29,11 @@ img{display:block;max-width:100%}
 .wrap{max-width:720px;margin:0 auto;padding:0 16px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>if(location.hostname.endsWith('github.io')){var sc=document.createElement('script');sc.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';sc.defer=true;document.head.appendChild(sc);window.OneSignalDeferred=window.OneSignalDeferred||[];OneSignalDeferred.push(function(OS){OS.init({appId:"e7a3d3ac-046b-4715-bc19-c6b7d890f667",safari_web_id:"web.onesignal.auto.13dd012d-81c7-44d8-8660-15690626d9c4",serviceWorkerPath:"OneSignalSDKWorker.js",serviceWorkerParam:{scope:"/"}}).then(function(){var b=document.getElementById('pushBtn');if(!b)return;try{if(OS.Notifications.isPushSupported()&&OS.Notifications.permission!==true)b.hidden=false}catch(e){}b.onclick=function(){OS.Notifications.requestPermission().then(function(){b.hidden=OS.Notifications.permission===true})}}).catch(function(){})})}</script>
+<script>if(location.hostname.endsWith('github.io')){var sc=document.createElement('script');sc.src='https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js';sc.defer=true;document.head.appendChild(sc);window.OneSignalDeferred=window.OneSignalDeferred||[];OneSignalDeferred.push(function(OS){OS.init({appId:"e7a3d3ac-046b-4715-bc19-c6b7d890f667",safari_web_id:"web.onesignal.auto.13dd012d-81c7-44d8-8660-15690626d9c4",serviceWorkerPath:"OneSignalSDKWorker.js",serviceWorkerParam:{scope:"/"}}).catch(function(){})});
+document.addEventListener('DOMContentLoaded',function(){var b=document.getElementById('pushBtn');if(!b)return;var ok=function(){return 'Notification' in window&&Notification.permission==='granted'};if(ok())return;b.hidden=false;
+b.onclick=function(){if(!('Notification' in window)){alert('Para recibir avisos en el iPhone, instala la app: pulsa Compartir y "Añadir a pantalla de inicio", y ábrela desde el icono.');return}
+if(Notification.permission==='denied'){alert('Los avisos están bloqueados para esta web. Actívalos en los ajustes del navegador o del dispositivo.');return}
+Promise.resolve(Notification.requestPermission()).then(function(p){if(p==='granted'){b.hidden=true;OneSignalDeferred.push(function(OS){try{OS.User.PushSubscription.optIn()}catch(e){}})}})}})}</script>
 </head>
 <body>
 
