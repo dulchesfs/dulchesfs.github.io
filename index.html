@@ -79,6 +79,9 @@ nav.tabs a[aria-current=true]{background:var(--grad);border-color:transparent;co
 .eyebrow{text-transform:uppercase;font-weight:700;color:var(--blush)}
 .next h2{font:italic 700 clamp(32px,9.5vw,52px)/.95 KC;text-transform:uppercase;margin:12px 0}
 .next h2 span{display:block}.next h2 em{display:block;font:400 .75em/.9 CS;text-transform:none;color:var(--blush)}
+.cd{display:flex;justify-content:center;gap:8px;margin:14px 0 4px}.cd div{min-width:58px;background:rgba(255,255,255,.2);border-radius:12px;padding:7px 4px 5px;text-align:center}
+.cd b{display:block;font:italic 700 30px/1 KC;color:var(--on)}.cd span{font-size:13px;text-transform:uppercase;letter-spacing:.04em;opacity:.9}
+.cd p{font:italic 700 24px KC;text-transform:uppercase;margin:2px 0}
 .when{display:inline-block;background:var(--white);color:var(--mauve);font:italic 700 28px KC;text-transform:uppercase;padding:3px 16px;border-radius:9px;margin-bottom:8px}
 .small{font-size:17px}
 .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:10px}
@@ -436,7 +439,7 @@ function teamView(t){
  let s=`<p class="comp">${d.comp}</p>
  <article class="next"><img class="wm" src="img/crest-w.png" alt=""><div class="eyebrow">Próximo partido · Jornada ${n.j}</div>
  <div class="vs">${crest(h,"lg wb")}${crest(a,"lg wb")}</div><h2><span>${h}</span><em>vs</em><span>${a}</span></h2><div class="when">${n.date}</div>
- <div class="small">${n.time?`${n.time} h · ${esc(n.ven)}`:"Hora y pabellón por confirmar"}</div><div class="small">${esc(n.rival)}: ${n.rpos}º con ${n.rpts} puntos</div><a class="rvl" href="#${t}-t-${slug(n.rival)}">Ver al rival →</a></article>
+ <div class="small">${n.time?`${n.time} h · ${esc(n.ven)}`:"Hora y pabellón por confirmar"}</div><div class="small">${esc(n.rival)}: ${n.rpos}º con ${n.rpts} puntos</div><div class="cd" data-d="${n.date}" data-h="${n.time||''}"></div><a class="rvl" href="#${t}-t-${slug(n.rival)}">Ver al rival →</a></article>
  <div class="kpis">${[[d.pos,'de '+d.of],[d.pts,'puntos'],[`${d.g}-${d.e}-${d.d}`,'V · E · D'],[d.gf,'goles a favor'],[d.gc,'en contra']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`;
  s+=ttl('Partidos','calendario')+`<p class="hint">Desliza y toca un partido para ver su crónica${''} y fotos.</p><div class="rail">`;
  for(const m of d.matches){
@@ -486,6 +489,14 @@ function mnOpen(){const ov=document.getElementById('ov'),inOv=ov&&getComputedSty
 function mnClose(){document.getElementById('mn').classList.remove('on')}
 document.getElementById('mn').addEventListener('click',e=>{if(e.target.id==='mn')mnClose()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')mnClose()});
+const CDM={ene:0,feb:1,mar:2,abr:3,may:4,jun:5,jul:6,ago:7,sep:8,oct:9,nov:10,dic:11};
+function cdTick(){document.querySelectorAll('.cd').forEach(el=>{const m=(el.dataset.d||'').match(/(\d+)\s+([a-zñ]{3})/i);if(!m)return;const mo=CDM[m[2].toLowerCase()];if(mo==null)return;const y=mo>=7?2026:2027;const hm=(el.dataset.h||'').match(/(\d+):(\d+)/);
+  const t=new Date(y,mo,+m[1],hm?+hm[1]:0,hm?+hm[2]:0).getTime(),df=t-Date.now();let h='';
+  if(df<=0){h=hm&&df>-6e6?'<p>¡Está en juego! ⚽</p>':'<p>Partido de hoy</p>'}
+  else{const D=Math.floor(df/864e5),H=Math.floor(df%864e5/36e5),M=Math.floor(df%36e5/6e4),S=Math.floor(df%6e4/1e3);
+   const c=(v,l)=>'<div><b>'+String(v).padStart(2,'0')+'</b><span>'+l+'</span></div>';h=c(D,D===1?'día':'días')+c(H,'horas')+c(M,'min')+(hm?c(S,'seg'):'')}
+  if(el._h!==h){el.innerHTML=h;el._h=h}})}
+setInterval(cdTick,1000);
 function matchView(t,j){
  const d=T[t],m=d.matches.find(x=>x.j===j); if(!m||m.gf==null) return null;
  const [h,a]=names(t,m),[x,y]=score(m),[c,l]=res(m);
@@ -545,7 +556,7 @@ $('#cups').innerHTML=CUPS.filter(c=>c.cls!=='b').map(cupHTML).join('');
 $('#cupsj').innerHTML=CUPS.filter(c=>c.cls==='b').map(cupHTML).join('');
 function route(){
  const hsh=location.hash.slice(1); const mm=hsh.match(/^(senior|juvenil)(?:-j(\d+)|-p-([a-z]+)|-t-([a-z0-9-]+))?$/); const t=mm?mm[1]:'senior';
- $('#team').innerHTML=teamView(t);
+ $('#team').innerHTML=teamView(t); cdTick();
  document.querySelector('section[aria-label="Palmarés"]').hidden=(t==='juvenil'); $('#paljuv').hidden=(t!=='juvenil');
  document.querySelectorAll('nav.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+t));
  let ov=null; if(mm&&mm[2]) ov=matchView(t,+mm[2]); else if(mm&&mm[3]) ov=playerView(t,mm[3]); else if(mm&&mm[4]) ov=rivalView(t,mm[4]);
