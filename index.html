@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dulches FS · Temporada 26/27</title>
+<link rel="preload" href="fonts/kc-bd.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/kc-bdit.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/kc-rg.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="img/crest.png" as="image">
+<style>#spl{position:fixed;inset:0;z-index:999;background:#fff4f3;display:grid;place-items:center;transition:opacity .45s}html.dk #spl{background:#171010}#spl.out{opacity:0;pointer-events:none}
+#spl .sp{position:relative;width:150px;height:150px;display:grid;place-items:center}#spl img{width:92px;height:auto}
+#spl .sp::before{content:"";position:absolute;inset:0;border-radius:50%;border:5px solid rgba(193,128,128,.25);border-top-color:#c18080;animation:splr 1s linear infinite}@keyframes splr{to{transform:rotate(360deg)}}</style>
 <meta name="theme-color" content="#c18080">
 <script>/* modo noche: auto = móvil en oscuro o de 20:30 a 7:00 */
 (function(){function pref(){try{return localStorage.getItem('dk')||'auto'}catch(e){return'auto'}}
@@ -45,6 +49,10 @@ if(Notification.permission==='denied'){alert('Los avisos están bloqueados para 
 Promise.resolve(Notification.requestPermission()).then(function(p){if(p==='granted'){b.hidden=true;OneSignalDeferred.push(function(OS){try{OS.User.PushSubscription.optIn()}catch(e){}})}})}})}</script>
 </head>
 <body>
+<div id="spl" aria-hidden="true"><div class="sp"><img src="img/crest.png" alt=""></div></div>
+<script>(function(){var s=document.getElementById('spl'),t0=Date.now(),d=false;function hide(){if(d)return;d=true;setTimeout(function(){s.classList.add('out');setTimeout(function(){s.remove()},500)},Math.max(0,500-(Date.now()-t0)))}
+var F=['700 1em KC','italic 700 1em KC','1em KC','italic 1em KC','1em CS','1em LC'].map(function(x){return document.fonts?document.fonts.load(x).catch(function(){}):0});
+Promise.all(F.concat([new Promise(function(r){if(document.readyState==='complete')r();else addEventListener('load',r)})])).then(hide);setTimeout(hide,4000)})();</script>
 
 <style>
 header{background:linear-gradient(rgba(255,244,243,.5),var(--bg) 92%),url(img/pattern.jpg) center top/420px;padding:26px 0 6px;text-align:center}
