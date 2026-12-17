@@ -53,12 +53,15 @@ h1{font:italic 700 clamp(56px,17vw,118px)/.9 KC;color:var(--rose);text-transform
 h1 span{display:block;font:400 .5em/1 CS,cursive;text-transform:none;margin-top:-.18em;color:var(--mauve)}
 .sign{font-family:LC,cursive;font-size:23px;color:var(--rose);margin-top:4px}
 nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;box-shadow:0 1px 0 rgba(160,117,117,.2)}
-nav.tabs .wrap{display:grid;grid-template-columns:1fr 1fr 52px;gap:8px}
+nav.tabs .wrap{display:grid;grid-template-columns:1fr 1fr;gap:8px;transition:padding .2s}
+nav.tabs.stuck .wrap{padding-right:70px}
+.mnf{position:fixed;top:10px;right:max(16px,calc((100vw - 720px)/2 + 16px));z-index:6;width:46px;height:46px;background:var(--bg)}
 nav.tabs a{display:block;text-align:center;text-decoration:none;font:italic 700 26px KC;text-transform:uppercase;padding:8px;border-radius:12px;border:2px solid var(--rose);color:var(--rose)}
 nav.tabs a[aria-current=true]{background:var(--grad);border-color:transparent;color:var(--on)}
 </style>
 <header><div class="wrap"><img class="crest" src="img/crest.png" alt="Escudo de Dulches FS"><h1>Dulches FS</h1><p class="sign">Albacete · futsal</p></div></header>
-<nav class="tabs" aria-label="Equipos"><div class="wrap"><a href="#senior">Senior</a><a href="#juvenil">Juvenil</a><button class="mnb" type="button" aria-label="Menú" onclick="mnOpen()"><i></i><i></i><i></i></button></div></nav>
+<nav class="tabs" aria-label="Equipos"><div class="wrap"><a href="#senior">Senior</a><a href="#juvenil">Juvenil</a></div></nav>
+<button class="mnb mnf" type="button" aria-label="Menú" onclick="mnOpen()"><i></i><i></i><i></i></button>
 
 <style>
 .comp{text-align:center;margin:14px 0 10px;text-transform:uppercase;color:var(--rose);font-weight:700;font-size:17px}
@@ -464,13 +467,14 @@ async function mvDraw(t,j){const el=document.getElementById('mvp');if(!el)return
  const tot=vals.reduce((a,b)=>a+b,0),mx=Math.max(...vals);const rows=d.players.map((p,i)=>[p,vals[i]]).sort((a,b)=>b[1]-a[1]);
  el.innerHTML=(st===2?'<p class="small">Votación cerrada · '+tot+' '+(tot===1?'voto':'votos')+'</p>':'<p class="small">Gracias por votar. Resultados de momento · '+tot+' '+(tot===1?'voto':'votos')+'</p>')+'<div class="mvr">'+rows.map(([p,v])=>'<div class="mvrow'+(p[0]===mine?' me':'')+'">'+pimg(p)+'<div class="mvbar"><span>'+(st===2&&v===mx&&mx>0?'👑 ':'')+esc(short(p))+(p[0]===mine?' · tu voto':'')+'</span><i style="width:'+(tot?Math.max(v/tot*100,v?6:0):0)+'%"></i></div><b>'+v+'</b></div>').join('')+'</div>'}
 function mnOpen(){const ov=document.getElementById('ov'),inOv=ov&&getComputedStyle(ov).display!=='none',root=inOv?ov:document;
- let h='';if(!inOv){h+='<a href="#senior" onclick="mnClose()">Senior</a><a href="#juvenil" onclick="mnClose()">Juvenil</a>'}
+ let h='';
  const els=[...root.querySelectorAll('.uh,.next,h3.ttl,.mh,h4.ttl,.ttl')].filter((e,i,a)=>a.indexOf(e)===i&&e.offsetParent!==null);
  const seen=new Set();els.forEach((e,i)=>{let n=e.classList.contains('uh')?'Última hora':e.classList.contains('next')?'Próximo partido':e.classList.contains('mh')?'Partido':(e.childNodes[0]&&e.childNodes[0].textContent||e.textContent).trim();const sub=e.querySelector&&e.querySelector('span:not(.live)');
   if(!n||seen.has(n))return;seen.add(n);e.dataset.mn=i;h+='<a href="javascript:void 0" data-i="'+i+'">'+esc(n)+(sub&&e.matches('h3.ttl')&&sub.textContent.length<24?'<small>'+esc(sub.textContent)+'</small>':'')+'</a>'});
  const L=document.getElementById('mnl');L.innerHTML=h;L._els=els;
  L.querySelectorAll('a[data-i]').forEach(a=>a.onclick=ev=>{ev.preventDefault();const el=els[+a.dataset.i];mnClose();setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),50)});
  document.getElementById('mn').classList.add('on')}
+(function(){const n=document.querySelector('nav.tabs');if(!n)return;const f=()=>n.classList.toggle('stuck',n.getBoundingClientRect().top<=1);addEventListener('scroll',f,{passive:true});addEventListener('resize',f);f()})();
 function mnClose(){document.getElementById('mn').classList.remove('on')}
 document.getElementById('mn').addEventListener('click',e=>{if(e.target.id==='mn')mnClose()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')mnClose()});
