@@ -53,12 +53,12 @@ h1{font:italic 700 clamp(56px,17vw,118px)/.9 KC;color:var(--rose);text-transform
 h1 span{display:block;font:400 .5em/1 CS,cursive;text-transform:none;margin-top:-.18em;color:var(--mauve)}
 .sign{font-family:LC,cursive;font-size:23px;color:var(--rose);margin-top:4px}
 nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;box-shadow:0 1px 0 rgba(160,117,117,.2)}
-nav.tabs .wrap{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+nav.tabs .wrap{display:grid;grid-template-columns:1fr 1fr 52px;gap:8px}
 nav.tabs a{display:block;text-align:center;text-decoration:none;font:italic 700 26px KC;text-transform:uppercase;padding:8px;border-radius:12px;border:2px solid var(--rose);color:var(--rose)}
 nav.tabs a[aria-current=true]{background:var(--grad);border-color:transparent;color:var(--on)}
 </style>
 <header><div class="wrap"><img class="crest" src="img/crest.png" alt="Escudo de Dulches FS"><h1>Dulches FS</h1><p class="sign">Albacete · futsal</p></div></header>
-<nav class="tabs" aria-label="Equipos"><div class="wrap"><a href="#senior">Senior</a><a href="#juvenil">Juvenil</a></div></nav>
+<nav class="tabs" aria-label="Equipos"><div class="wrap"><a href="#senior">Senior</a><a href="#juvenil">Juvenil</a><button class="mnb" type="button" aria-label="Menú" onclick="mnOpen()"><i></i><i></i><i></i></button></div></nav>
 
 <style>
 .comp{text-align:center;margin:14px 0 10px;text-transform:uppercase;color:var(--rose);font-weight:700;font-size:17px}
@@ -245,6 +245,16 @@ tr.lk{cursor:pointer}
 .sqt td.n{font:italic 700 20px/1 KC;color:var(--rose);width:42px}
 .sqt td.c,.sqt th.c{text-align:center;width:46px;padding-left:2px;padding-right:2px}.sqt td:nth-child(2){text-align:left;word-break:break-word}
 .rvl{display:inline-block;margin-top:10px;color:var(--on);font-weight:700;text-transform:uppercase;font-size:14px;border:2px solid rgba(255,255,255,.8);border-radius:20px;padding:5px 14px;text-decoration:none;position:relative;z-index:1}
+.mnb{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;border:2px solid var(--rose);border-radius:12px;background:none;cursor:pointer;padding:0}
+.mnb i{display:block;width:22px;height:3px;border-radius:2px;background:var(--rose)}
+.ov .bar .wrap{display:flex;justify-content:space-between;align-items:center}.ov .bar .mnb{width:52px;height:46px;flex:none}
+.mn{position:fixed;inset:0;z-index:40;background:rgba(40,24,24,.55);display:none}.mn.on{display:block}
+.mp{position:absolute;top:0;right:0;bottom:0;width:min(300px,82vw);background:var(--bg);padding:16px 14px 30px;overflow-y:auto;box-shadow:-6px 0 24px rgba(0,0,0,.3)}
+.mp h4{font:italic 700 30px KC;text-transform:uppercase;color:var(--rose);margin:4px 0 10px}
+.mp .mx{position:absolute;top:10px;right:12px;font-size:34px;line-height:1;color:var(--rose);background:none;border:0}
+.mp a{display:block;padding:11px 12px;margin-bottom:6px;border-radius:12px;background:var(--white);color:var(--ink);text-decoration:none;font:700 21px KC;text-transform:uppercase}
+.mp a small{font:italic 17px KC;color:var(--mauve);text-transform:none;margin-left:6px}
+h3.ttl,.uh,.next,.mh{scroll-margin-top:76px}
 .ov{position:fixed;inset:0;z-index:20;background:var(--bg);overflow-y:auto;display:none}
 .ov.on{display:block}
 .ov .bar{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 0;box-shadow:0 1px 0 rgba(160,117,117,.2)}
@@ -278,6 +288,7 @@ tr.lk{cursor:pointer}
 .mvo .ph img,.mvrow .ph img{background:none;width:62%;height:auto;opacity:.85;border-radius:0}
 html.dk{--ttl:#ffe1e0;--white:#241818;--bg:#171010;--blush:#2f2020;--ink:#f6dede;--mauve:#d9a8a8;--rose:#c98a8a;--grad:linear-gradient(140deg,#8d6262,#b87474);color-scheme:dark}
 html.dk body{background:#171010}
+html.dk header{background:linear-gradient(rgba(23,16,16,.82),var(--bg) 92%),url(img/pattern.jpg) center top/420px}
 html.dk .pc.cut,html.dk .goals img,html.dk .podium img,html.dk .pf img,html.dk .mvo img,html.dk .mvrow img{background:#2a1c1c}
 html.dk .mvo .ph,html.dk .mvrow .ph,html.dk .goals .ini{background:#3a2626}
 html.dk .mvo .ph img,html.dk .mvrow .ph img{background:none}
@@ -310,7 +321,8 @@ html.dk .mvo .ph img,html.dk .mvrow .ph img{background:none}
 .lb.on{display:grid}.lb img{max-height:86vh;border-radius:12px}
 .lb button{position:absolute;top:12px;right:14px;color:var(--on);font:700 34px KC}
 </style>
-<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Detalle"><div class="bar"><div class="wrap"><a id="back" href="#senior">← Volver</a></div></div><div class="wrap" id="ovb"></div><div style="height:40px"></div></div>
+<div class="mn" id="mn" role="dialog" aria-label="Ir a un apartado"><div class="mp"><button class="mx" type="button" aria-label="Cerrar" onclick="mnClose()">×</button><h4>Ir a…</h4><div id="mnl"></div></div></div>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Detalle"><div class="bar"><div class="wrap"><a id="back" href="#senior">← Volver</a><button class="mnb" type="button" aria-label="Menú" onclick="mnOpen()"><i></i><i></i><i></i></button></div></div><div class="wrap" id="ovb"></div><div style="height:40px"></div></div>
 <div class="lb vlb" id="vlb" role="dialog" aria-modal="true" aria-label="Vídeo"><button id="vlbx" aria-label="Cerrar">×</button><video id="vv" controls playsinline preload="none"></video></div>
 <div class="gm" id="gm" role="dialog" aria-modal="true" aria-label="Detalle del partido"><div class="gb"><button id="gmx" aria-label="Cerrar">×</button><div id="gmb"></div></div></div>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto"><button id="lbx" aria-label="Cerrar">×</button><img id="lbi" alt=""></div>
@@ -389,7 +401,7 @@ function jrow(t,m,showDate){const d=T[t],ours=m.h===d.me||m.a===d.me,played=m.hg
  const go=ours&&played&&d.matches.some(x=>x.j===m.j&&x.gf!=null)?` onclick="location.hash='${t}-j${m.j}'" style="cursor:pointer"`:'';
  return `<div class="jr${ours?' me':''}"${go}>${tlink(t,m.h,'h')}<div class="m">${mid}${dt}</div>${tlink(t,m.a,'a')}</div>`}
 function topLG(t){const a={};for(const k in MX[t]){const [,j,h,aw]=[0].concat(k.split('|')),e=MX[t][k];[[e[1],h],[e[2],aw]].forEach(([l,tm])=>l.forEach(([n,g])=>{const q=n+'|'+tm;a[q]=a[q]||[n,tm,0];a[q][2]+=g}))}
- const r=Object.values(a).sort((x,y)=>y[2]-x[2]||x[0].localeCompare(y[0]));const lim=r[Math.min(9,r.length-1)][2];return r.filter((x,i)=>i<10||x[2]===lim).slice(0,15)}
+ const r=Object.values(a).sort((x,y)=>y[2]-x[2]||x[0].localeCompare(y[0]));return r.slice(0,5)}
 function topHTML(t){const r=topLG(t);let p=0,l=-1;return ttl('Máximos goleadores','liga')+'<div class="tw"><table class="tg"><thead><tr><th>#</th><th>Jugador</th><th>Equipo</th><th>Goles</th></tr></thead><tbody>'+r.map((x,i)=>{if(x[2]!==l){p=i+1;l=x[2]}return '<tr'+(x[1]==='Dulches FS'?' class="me"':'')+'><td>'+p+'</td><td>'+esc(x[0])+'</td><td><span class="tc">'+crest(x[1],'sm')+esc(x[1])+'</span></td><td><b>'+x[2]+'</b></td></tr>'}).join('')+'</tbody></table></div><p class="note">Según las actas de ProDeport.</p>'}
 function jornadasHTML(t){const ms=lgM(t),cj=curJ(t),js=[...new Set(ms.map(m=>m.j))].sort((a,b)=>a-b);
  let s=ttl('Jornadas','toda la liga')+`<p class="hint">Resultados y próximos partidos de todos los equipos. Toca «Goles y tarjetas» en un partido jugado para ver quién marcó, y un equipo para ver su plantilla.</p><div class="jsel" role="tablist">`+
@@ -451,6 +463,17 @@ async function mvDraw(t,j){const el=document.getElementById('mvp');if(!el)return
  if(vals.some(v=>v<0)){el.innerHTML='<p class="small">No se pueden cargar los resultados ahora mismo.</p>';return}
  const tot=vals.reduce((a,b)=>a+b,0),mx=Math.max(...vals);const rows=d.players.map((p,i)=>[p,vals[i]]).sort((a,b)=>b[1]-a[1]);
  el.innerHTML=(st===2?'<p class="small">Votación cerrada · '+tot+' '+(tot===1?'voto':'votos')+'</p>':'<p class="small">Gracias por votar. Resultados de momento · '+tot+' '+(tot===1?'voto':'votos')+'</p>')+'<div class="mvr">'+rows.map(([p,v])=>'<div class="mvrow'+(p[0]===mine?' me':'')+'">'+pimg(p)+'<div class="mvbar"><span>'+(st===2&&v===mx&&mx>0?'👑 ':'')+esc(short(p))+(p[0]===mine?' · tu voto':'')+'</span><i style="width:'+(tot?Math.max(v/tot*100,v?6:0):0)+'%"></i></div><b>'+v+'</b></div>').join('')+'</div>'}
+function mnOpen(){const ov=document.getElementById('ov'),inOv=ov&&getComputedStyle(ov).display!=='none',root=inOv?ov:document;
+ let h='';if(!inOv){h+='<a href="#senior" onclick="mnClose()">Senior</a><a href="#juvenil" onclick="mnClose()">Juvenil</a>'}
+ const els=[...root.querySelectorAll('.uh,.next,h3.ttl,.mh,h4.ttl,.ttl')].filter((e,i,a)=>a.indexOf(e)===i&&e.offsetParent!==null);
+ const seen=new Set();els.forEach((e,i)=>{let n=e.classList.contains('uh')?'Última hora':e.classList.contains('next')?'Próximo partido':e.classList.contains('mh')?'Partido':(e.childNodes[0]&&e.childNodes[0].textContent||e.textContent).trim();const sub=e.querySelector&&e.querySelector('span:not(.live)');
+  if(!n||seen.has(n))return;seen.add(n);e.dataset.mn=i;h+='<a href="javascript:void 0" data-i="'+i+'">'+esc(n)+(sub&&e.matches('h3.ttl')&&sub.textContent.length<24?'<small>'+esc(sub.textContent)+'</small>':'')+'</a>'});
+ const L=document.getElementById('mnl');L.innerHTML=h;L._els=els;
+ L.querySelectorAll('a[data-i]').forEach(a=>a.onclick=ev=>{ev.preventDefault();const el=els[+a.dataset.i];mnClose();setTimeout(()=>el.scrollIntoView({behavior:'smooth',block:'start'}),50)});
+ document.getElementById('mn').classList.add('on')}
+function mnClose(){document.getElementById('mn').classList.remove('on')}
+document.getElementById('mn').addEventListener('click',e=>{if(e.target.id==='mn')mnClose()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')mnClose()});
 function matchView(t,j){
  const d=T[t],m=d.matches.find(x=>x.j===j); if(!m||m.gf==null) return null;
  const [h,a]=names(t,m),[x,y]=score(m),[c,l]=res(m);
