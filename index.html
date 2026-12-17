@@ -259,6 +259,11 @@ tr.lk{cursor:pointer}
 .sqt td.n{font:italic 700 20px/1 KC;color:var(--rose);width:42px}
 .sqt td.c,.sqt th.c{text-align:center;width:46px;padding-left:2px;padding-right:2px}.sqt td:nth-child(2){text-align:left;word-break:break-word}
 .rvl{display:inline-block;margin-top:10px;color:var(--on);font-weight:700;text-transform:uppercase;font-size:14px;border:2px solid rgba(255,255,255,.8);border-radius:20px;padding:5px 14px;text-decoration:none;position:relative;z-index:1}
+.mpop{position:fixed;inset:0;z-index:50;background:rgba(30,18,18,.68);display:none;align-items:center;justify-content:center;padding:14px}.mpop.on{display:flex}
+.mpp{position:relative;background:var(--bg);border-radius:20px;width:min(460px,100%);max-height:90vh;overflow-y:auto;padding:18px 14px 16px;box-shadow:0 10px 40px rgba(0,0,0,.45)}
+.mpp h4{font:italic 700 30px/1.05 KC;text-transform:uppercase;color:var(--rose);margin:2px 0 4px;padding-right:80px}
+.mpx{position:absolute;top:12px;right:12px;font:700 15px KC;text-transform:uppercase;color:var(--mauve);background:none;border:2px solid var(--rose);border-radius:20px;padding:3px 10px}
+.mpp .mvp{padding:8px 0 0;background:none}.mpp .mvo{background:var(--blush)}.mpp .mvo:has(input:checked){background:var(--grad)}.mvt{font-weight:700;color:var(--rose)}
 .mnb{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;border:2px solid var(--rose);border-radius:12px;background:none;cursor:pointer;padding:0}
 .mnb i{display:block;width:22px;height:3px;border-radius:2px;background:var(--rose)}
 .ov .bar .wrap{display:flex;justify-content:space-between;align-items:center}.ov .bar .mnb{width:52px;height:46px;flex:none}
@@ -335,6 +340,7 @@ html.dk .mvo .ph img,html.dk .mvrow .ph img{background:none}
 .lb.on{display:grid}.lb img{max-height:86vh;border-radius:12px}
 .lb button{position:absolute;top:12px;right:14px;color:var(--on);font:700 34px KC}
 </style>
+<div class="mpop" id="mvpop" role="dialog" aria-label="Vota al MVP"></div>
 <div class="mn" id="mn" role="dialog" aria-label="Ir a un apartado"><div class="mp"><button class="mx" type="button" aria-label="Cerrar" onclick="mnClose()">×</button><h4>Ir a…</h4><div id="mnl"></div></div></div>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-label="Detalle"><div class="bar"><div class="wrap"><a id="back" href="#senior">← Volver</a><button class="mnb" type="button" aria-label="Menú" onclick="mnOpen()"><i></i><i></i><i></i></button></div></div><div class="wrap" id="ovb"></div><div style="height:40px"></div></div>
 <div class="lb vlb" id="vlb" role="dialog" aria-modal="true" aria-label="Vídeo"><button id="vlbx" aria-label="Cerrar">×</button><video id="vv" controls playsinline preload="none"></video></div>
@@ -447,7 +453,7 @@ function teamView(t){
   const [h,a]=names(t,m);
   if(m.gf==null){s+=`<div class="mc"><div class="lg">Liga · J${m.j}</div><div class="pb">${m.date} · hora por confirmar</div><div class="pend">vs</div><div class="tm"><span>${crest(h)}${h}</span><span>${crest(a)}${a}</span></div></div>`;continue}
   const [x,y]=score(m),[c,l]=res(m),us=m.home?0:1;
-  s+=`<a class="mc play" href="#${t}-j${m.j}" style="text-decoration:none;color:inherit"><div class="lg">Liga · J${m.j}</div><div class="pb">${m.date} · ${m.venue}</div>${VT[t+'-j'+m.j]===1?'<div class="mvtag">🏆 Vota al MVP</div>':''}
+  s+=`<a class="mc play" href="#${t}-j${m.j}" style="text-decoration:none;color:inherit"><div class="lg">Liga · J${m.j}</div><div class="pb">${m.date} · ${m.venue}</div>${mvSt(t+'-j'+m.j)===1?'<div class="mvtag">🏆 Vota al MVP</div>':''}
   <div class="sc"><b class="${us===0?'us':''}">${x}</b><b class="${us===1?'us':''}">${y}</b></div><div class="tm"><span>${crest(h)}${h}</span><span>${crest(a)}${a}</span></div>
   <span class="res ${c}">${l}</span><span class="cam">${m.photos?'📸 Crónica y galería':'Leer crónica'} →</span></a>`;
  }
@@ -460,23 +466,40 @@ function teamView(t){
  s+=ttl('Plantilla','26/27')+`<div class="squad">`+[...d.players].sort((a,b)=>(a[1]===''?999:+a[1])-(b[1]===''?999:+b[1])).map(p=>{const g=tot(t,p[0]);return `<button class="pc${p[6]?' gk':''}${(p[4]||'').endsWith('.webp')?' cut':''}${mvW(t,p[0])?' mvw':''}" onclick="location.hash='${t}-p-${p[0]}'">${mvW(t,p[0])?'<span class="mvbd">🏆 MVP J'+mvLast(t)+'</span>':''}${pimg(p)}<span class="num">${p[1]||''}</span><span class="lab"><b>${esc(p[3]||p[2])}</b><small>${p[3]?esc(p[2])+' · ':''}${g} ${g===1?'gol':'goles'}</small></span></button>`}).join('')+`</div><h4 class="sttl">Cuerpo técnico</h4><div class="squad">${d.staff.map(c=>`<div class="pc co"><img src="img/p-${c[2]}.jpg" alt="${esc(c[0])}" loading="lazy"><span class="lab"><b>${esc(c[1]||c[0])}</b><small>${c[1]?esc(c[0])+' · ':''}${c[3]||'Cuerpo técnico'}</small></span></div>`).join('')}</div>`;
   return s;
 }
-const VT={};/* MV: ganador/es de cada votación cerrada, p.ej. "senior-j4":["garvi"] */
-const MV={};
-const mvLast=t=>{let j=0;for(const k in MV){const m=k.match(/^(.+)-j(\d+)$/);if(m&&m[1]===t&&+m[2]>j)j=+m[2]}return j};/* votaciones MVP: "senior-j7":1 abierta, 2 cerrada */
+const VT={};/* votaciones MVP: "senior-j7":<ms límite>; abierta hasta esa hora (2 h), luego cerrada */
+const MV={};/* ganadores fijados a mano (opcional): "senior-j4":["garvi"] */
 const MVA='https://abacus.jasoncameron.dev',MVN='dulchesfs-mvp-2627',mvk=(t,j,id)=>t+'-j'+j+'-'+id;
+const mvSt=k=>{const v=VT[k];if(!v)return 0;return Date.now()<v?1:2};
 const mvGet=k=>fetch(MVA+'/get/'+MVN+'/'+k).then(r=>r.ok?r.json().then(d=>d.value||0):0).catch(()=>-1);
-const mvW=(t,id)=>{const j=mvLast(t);return j&&(MV[t+'-j'+j]||[]).includes(id)};
-function mvView(t,j){const st=VT[t+'-j'+j];if(!st)return'';const d=T[t],id0=t+'-j'+j;let mine='';try{mine=localStorage.getItem('mvp-'+id0)||''}catch(e){}
- const box=ttl('MVP','del partido')+'<div class="mvp" id="mvp" data-t="'+t+'" data-j="'+j+'"></div>';setTimeout(()=>mvDraw(t,j),0);return box}
-async function mvDraw(t,j){const el=document.getElementById('mvp');if(!el)return;const d=T[t],st=VT[t+'-j'+j];let mine='';try{mine=localStorage.getItem('mvp-'+t+'-j'+j)||''}catch(e){}
- if(!mine&&st===1){el.innerHTML='<p class="small">Elige a tu MVP del partido (solo un voto por móvil).</p><div class="mvl">'+d.players.map(p=>'<label class="mvo"><input type="radio" name="mv" value="'+p[0]+'">'+pimg(p)+'<span>'+esc(short(p))+'</span></label>').join('')+'</div><button class="mvb" id="mvb" disabled>🏆 Votar</button><p class="small" id="mvm"></p>';
-  el.querySelectorAll('input').forEach(i=>i.onchange=()=>{el.querySelector('#mvb').disabled=false});
-  el.querySelector('#mvb').onclick=async()=>{const v=(el.querySelector('input:checked')||{}).value;if(!v)return;const b=el.querySelector('#mvb');b.disabled=true;b.textContent='Enviando…';
-   try{const r=await fetch(MVA+'/hit/'+MVN+'/'+mvk(t,j,v));if(!r.ok)throw 0;try{localStorage.setItem('mvp-'+t+'-j'+j,v)}catch(e){}mvDraw(t,j)}catch(e){b.disabled=false;b.textContent='🏆 Votar';el.querySelector('#mvm').textContent='No se ha podido enviar el voto. Prueba otra vez en un rato.'}};return}
+let MVD={};try{MVD=JSON.parse(localStorage.getItem('mvw')||'{}')}catch(e){}
+const mvWin=k=>MV[k]||MVD[k]||null;
+const mvKeys=t=>[...new Set([...Object.keys(VT),...Object.keys(MV)])].filter(k=>k.startsWith(t+'-j')).map(k=>[k,+k.match(/-j(\d+)$/)[1]]).sort((a,b)=>b[1]-a[1]);
+const mvClosed=k=>!!MV[k]||mvSt(k)===2;
+const mvLast=t=>{const e=mvKeys(t).find(([k])=>mvClosed(k)&&mvWin(k));return e?e[1]:0};
+const mvW=(t,id)=>{const j=mvLast(t);return !!j&&(mvWin(t+'-j'+j)||[]).includes(id)};
+const mvBusy={};
+async function mvResolve(t){const e=mvKeys(t).find(([k])=>mvClosed(k));if(!e||mvWin(e[0])||mvBusy[e[0]])return;mvBusy[e[0]]=1;
+ const vals=await Promise.all(T[t].players.map(p=>mvGet(mvk(t,e[1],p[0]))));
+ if(vals.some(v=>v<0)){delete mvBusy[e[0]];return}
+ const mx=Math.max(...vals);MVD[e[0]]=mx>0?T[t].players.filter((p,i)=>vals[i]===mx).map(p=>p[0]):[];
+ try{localStorage.setItem('mvw',JSON.stringify(MVD))}catch(x){}
+ if(!document.getElementById('ov').classList.contains('on'))route()}
+function mvLeft(end){const d=end-Date.now();if(d<=0)return'Votación cerrada';const h=Math.floor(d/36e5),m=Math.floor(d%36e5/6e4),s=Math.floor(d%6e4/1e3);return'Quedan '+(h?h+' h ':'')+m+' min '+String(s).padStart(2,'0')+' s'}
+function mvView(t,j){const k=t+'-j'+j;if(!mvSt(k))return'';setTimeout(()=>mvDraw(document.getElementById('mvp'),t,j),0);return ttl('MVP','del partido')+'<div class="mvp" id="mvp"></div>'}
+async function mvDraw(el,t,j){if(!el)return;const k=t+'-j'+j,d=T[t],st=mvSt(k);let mine='';try{mine=localStorage.getItem('mvp-'+k)||''}catch(e){}
+ if(!mine&&st===1){el.innerHTML='<p class="small mvt" data-end="'+VT[k]+'">'+mvLeft(VT[k])+'</p><p class="small">Elige a tu MVP del partido (un voto por móvil).</p><div class="mvl">'+d.players.map(p=>'<label class="mvo"><input type="radio" name="mv" value="'+p[0]+'">'+pimg(p)+'<span>'+esc(short(p))+'</span></label>').join('')+'</div><button class="mvb" disabled>🏆 Votar</button><p class="small mvm"></p>';
+  const b=el.querySelector('.mvb');el.querySelectorAll('input').forEach(i=>i.onchange=()=>{b.disabled=false});
+  b.onclick=async()=>{const v=(el.querySelector('input:checked')||{}).value;if(!v)return;b.disabled=true;b.textContent='Enviando…';
+   try{const r=await fetch(MVA+'/hit/'+MVN+'/'+mvk(t,j,v));if(!r.ok)throw 0;try{localStorage.setItem('mvp-'+k,v)}catch(e){}mvDraw(el,t,j)}catch(e){b.disabled=false;b.textContent='🏆 Votar';el.querySelector('.mvm').textContent='No se ha podido enviar el voto. Prueba otra vez en un rato.'}};return}
  el.innerHTML='<p class="small">Cargando resultados…</p>';const vals=await Promise.all(d.players.map(p=>mvGet(mvk(t,j,p[0]))));
  if(vals.some(v=>v<0)){el.innerHTML='<p class="small">No se pueden cargar los resultados ahora mismo.</p>';return}
  const tot=vals.reduce((a,b)=>a+b,0),mx=Math.max(...vals);const rows=d.players.map((p,i)=>[p,vals[i]]).sort((a,b)=>b[1]-a[1]);
- el.innerHTML=(st===2?'<p class="small">Votación cerrada · '+tot+' '+(tot===1?'voto':'votos')+'</p>':'<p class="small">Gracias por votar. Resultados de momento · '+tot+' '+(tot===1?'voto':'votos')+'</p>')+'<div class="mvr">'+rows.map(([p,v])=>'<div class="mvrow'+(p[0]===mine?' me':'')+'">'+pimg(p)+'<div class="mvbar"><span>'+(st===2&&v===mx&&mx>0?'👑 ':'')+esc(short(p))+(p[0]===mine?' · tu voto':'')+'</span><i style="width:'+(tot?Math.max(v/tot*100,v?6:0):0)+'%"></i></div><b>'+v+'</b></div>').join('')+'</div>'}
+ el.innerHTML=(st===2?'<p class="small">Votación cerrada · '+tot+' '+(tot===1?'voto':'votos')+'</p>':'<p class="small mvt" data-end="'+VT[k]+'">'+mvLeft(VT[k])+'</p><p class="small">¡Gracias por votar! Resultados de momento · '+tot+' '+(tot===1?'voto':'votos')+'</p>')+'<div class="mvr">'+rows.map(([p,v])=>'<div class="mvrow'+(p[0]===mine?' me':'')+'">'+pimg(p)+'<div class="mvbar"><span>'+(st===2&&v===mx&&mx>0?'👑 ':'')+esc(short(p))+(p[0]===mine?' · tu voto':'')+'</span><i style="width:'+(tot?Math.max(v/tot*100,v?6:0):0)+'%"></i></div><b>'+v+'</b></div>').join('')+'</div>'}
+function mvPop(t){const e=mvKeys(t).find(([k])=>mvSt(k)===1);if(!e)return;const k=e[0],j=e[1];try{if(localStorage.getItem('mvp-'+k)||sessionStorage.getItem('mvpop-'+k))return;sessionStorage.setItem('mvpop-'+k,'1')}catch(x){}
+ const m=T[t].matches.find(x=>x.j===j);let line='';if(m&&m.gf!=null){const [h,a]=names(t,m),[x,y]=score(m);line='J'+j+' · '+esc(h)+' '+x+' - '+y+' '+esc(a)}
+ const P=document.getElementById('mvpop');P.innerHTML='<div class="mpp"><button class="mpx" type="button" onclick="mvPopClose()">Ahora no</button><h4>🏆 ¿Quién ha sido el MVP?</h4><p class="small">'+line+'</p><div class="mvp" id="mvpp"></div></div>';P.classList.add('on');mvDraw(document.getElementById('mvpp'),t,j)}
+function mvPopClose(){document.getElementById('mvpop').classList.remove('on')}
+setInterval(()=>{document.querySelectorAll('.mvt').forEach(el=>{const e=+el.dataset.end;el.textContent=mvLeft(e);if(e<=Date.now()&&el.closest('#mvpop'))mvPopClose()})},1000);
 function mnOpen(){const ov=document.getElementById('ov'),inOv=ov&&getComputedStyle(ov).display!=='none',root=inOv?ov:document;
  let h='';
  const els=[...root.querySelectorAll('.uh,.next,h3.ttl,.mh,h4.ttl,.ttl')].filter((e,i,a)=>a.indexOf(e)===i&&e.offsetParent!==null);
@@ -561,7 +584,8 @@ function route(){
  document.querySelectorAll('nav.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+t));
  let ov=null; if(mm&&mm[2]) ov=matchView(t,+mm[2]); else if(mm&&mm[3]) ov=playerView(t,mm[3]); else if(mm&&mm[4]) ov=rivalView(t,mm[4]);
  const o=$('#ov'); if(ov){$('#ovb').innerHTML=ov; $('#back').href='#'+t; o.classList.add('on'); o.scrollTop=0; document.body.style.overflow='hidden';}
- else {o.classList.remove('on'); document.body.style.overflow='';}
+ else {o.classList.remove('on'); document.body.style.overflow=''; mvPop(t);}
+ mvResolve(t);
 }
 function openGM(t,j,h,a){const e=MX[t]&&MX[t][j+'|'+h+'|'+a],r=LG[t].m.find(x=>x[0]===j&&x[3]===h&&x[4]===a);if(!e||!r)return;
  const li=(arr,icon)=>arr&&arr.length?'<ul>'+arr.map(([n,k])=>'<li>'+icon+' '+esc(n)+(k>1?' <b>×'+k+'</b>':'')+'</li>').join('')+'</ul>':'<ul><li style="opacity:.6">–</li></ul>';
