@@ -229,7 +229,7 @@ footer .btns button.inst,footer .btns button#pushBtn,footer .btns button#dkBtn{b
 </section>
 <footer><img class="crest" src="img/crest-w.png" alt="Dulches FS">
 <div class="btns"><a href="https://www.instagram.com/dulchesfs/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@dulches.fs" target="_blank" rel="noopener">TikTok</a><button class="inst" id="instBtn" hidden>📲 Instalar la app</button><button class="inst" id="pushBtn" hidden>🔔 Activar avisos</button><button class="inst" id="dkBtn" onclick="dkCycle()">🌓 Auto</button></div>
-<small>Resultados y clasificación: ProDeport (JDM Albacete), 16 de diciembre de 2026</small></footer>
+<small>Resultados y clasificación: ProDepor (JDM Albacete), 16 de diciembre de 2026</small></footer>
 
 <style>
 .jsel{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 12px;margin:0 -2px}
@@ -429,7 +429,7 @@ function jrow(t,m,showDate){const d=T[t],ours=m.h===d.me||m.a===d.me,played=m.hg
  return `<div class="jr${ours?' me':''}"${go}>${tlink(t,m.h,'h')}<div class="m">${mid}${dt}</div>${tlink(t,m.a,'a')}</div>`}
 function topLG(t){const a={};for(const k in MX[t]){const [,j,h,aw]=[0].concat(k.split('|')),e=MX[t][k];[[e[1],h],[e[2],aw]].forEach(([l,tm])=>l.forEach(([n,g])=>{const q=n+'|'+tm;a[q]=a[q]||[n,tm,0];a[q][2]+=g}))}
  const r=Object.values(a).sort((x,y)=>y[2]-x[2]||x[0].localeCompare(y[0]));return r.slice(0,5)}
-function topHTML(t){const r=topLG(t);let p=0,l=-1;return ttl('Máximos goleadores','liga')+'<div class="tw"><table class="tg"><thead><tr><th>#</th><th>Jugador</th><th>Equipo</th><th>Goles</th></tr></thead><tbody>'+r.map((x,i)=>{if(x[2]!==l){p=i+1;l=x[2]}return '<tr'+(x[1]==='Dulches FS'?' class="me"':'')+'><td>'+p+'</td><td>'+esc(x[0])+'</td><td><span class="tc">'+crest(x[1],'sm')+esc(x[1])+'</span></td><td><b>'+x[2]+'</b></td></tr>'}).join('')+'</tbody></table></div><p class="note">Según las actas de ProDeport.</p>'}
+function topHTML(t){const r=topLG(t);let p=0,l=-1;return ttl('Máximos goleadores','liga')+'<div class="tw"><table class="tg"><thead><tr><th>#</th><th>Jugador</th><th>Equipo</th><th>Goles</th></tr></thead><tbody>'+r.map((x,i)=>{if(x[2]!==l){p=i+1;l=x[2]}return '<tr'+(x[1]==='Dulches FS'?' class="me"':'')+'><td>'+p+'</td><td>'+esc(x[0])+'</td><td><span class="tc">'+crest(x[1],'sm')+esc(x[1])+'</span></td><td><b>'+x[2]+'</b></td></tr>'}).join('')+'</tbody></table></div><p class="note">Según las actas de ProDepor.</p>'}
 function jornadasHTML(t){const ms=lgM(t),cj=curJ(t),js=[...new Set(ms.map(m=>m.j))].sort((a,b)=>a-b);
  let s=ttl('Jornadas','toda la liga')+`<p class="hint">Resultados y próximos partidos de todos los equipos. Toca «Goles y tarjetas» en un partido jugado para ver quién marcó, y un equipo para ver su plantilla.</p><div class="jsel" role="tablist">`+
   js.map(j=>`<button role="tab" class="${j===cj?'on cur':''}" onclick="selJ(this,${j})" aria-selected="${j===cj}">J${j}</button>`).join('')+`</div>`;
@@ -445,8 +445,8 @@ function rivalView(t,sl){const d=T[t],ri=d.table.findIndex(r=>slug(r[0])===sl);i
  s+=ttl('Resultados','anteriores')+(past.length?past.slice().reverse().map(m=>{const o=out(m);return `<div style="display:flex;align-items:center;gap:8px"><span class="chip ${o[0]}">${o[1]}</span><div style="flex:1">${jrow(t,m,true)}</div></div>`}).join(''):'<p class="note">Todavía no ha jugado.</p>');
  if(fut.length>1) s+=ttl('Próximos','partidos')+fut.slice(1).map(m=>jrow(t,m,true)).join('');
  const sq=(LG[t].sq[n]||[]).slice().sort((a,b)=>(a[0]===''?999:+a[0])-(b[0]===''?999:+b[0]));
- s+=ttl('Plantilla','según ProDeport')+(sq.length?`<div class="tw"><table class="sqt"><thead><tr><th>#</th><th>Jugador</th><th class="c">PJ</th><th class="c">Goles</th></tr></thead><tbody>${sq.map(p=>`<tr><td class="n">${p[0]||'–'}</td><td>${esc(p[1])}</td><td class="c">${p[2]}</td><td class="c">${p[3]?'<b>'+p[3]+'</b>':0}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Sin plantilla publicada.</p>');
- s+=`<p class="note">Datos de ProDeport (JDM Albacete).</p>`;return s}
+ s+=ttl('Plantilla','según ProDepor')+(sq.length?`<div class="tw"><table class="sqt"><thead><tr><th>#</th><th>Jugador</th><th class="c">PJ</th><th class="c">Goles</th></tr></thead><tbody>${sq.map(p=>`<tr><td class="n">${p[0]||'–'}</td><td>${esc(p[1])}</td><td class="c">${p[2]}</td><td class="c">${p[3]?'<b>'+p[3]+'</b>':0}</td></tr>`).join('')}</tbody></table></div>`:'<p class="note">Sin plantilla publicada.</p>');
+ s+=`<p class="note">Datos de ProDepor (JDM Albacete).</p>`;return s}
 function teamView(t){
  const d=T[t],n=d.next,[h,a]=n.home?[d.me,n.rival]:[n.rival,d.me];
  let s=`<p class="comp">${d.comp}</p>
@@ -534,7 +534,7 @@ function matchView(t,j){
  <span class="res">${l}</span><div class="small" style="margin-top:8px">${m.date} · ${m.time} · ${m.venue}</div></div>`;
  s+=ttl('Goles','dulches')+`<ul class="goals">`+Object.entries(m.goals).sort((a,b)=>b[1]-a[1]).map(([id,g])=>{const p=P(t,id);return `<li><button onclick="location.hash='${t}-p-${id}'">${p[4]?`<img src="img/p-${phf(p[4])}" alt="">`:`<span class="ini">${p[1]}</span>`}${esc(short(p))}${g>1?` <i>×${g}</i>`:''}</button></li>`}).join('')+`</ul>`;
  s+=mvView(t,j);
- s+=ttl('Crónica','del partido')+`<div class="cron">${esc(m.cron)}${m.unofficial?'<span class="flag">Goles según el club: ProDeport aún no ha publicado el acta.</span>':''}</div>`;
+ s+=ttl('Crónica','del partido')+`<div class="cron">${esc(m.cron)}${m.unofficial?'<span class="flag">Goles según el club: ProDepor aún no ha publicado el acta.</span>':''}</div>`;
  s+=ttl('Galería','de fotos');
  if(m.photos){ s+=`<div class="gal">`+m.photos.map(([f,id,w])=>{const p=id&&P(t,id);return `<button class="${w?'wide':''}" onclick="openLB('img/${f}.jpg')">${`<img src="img/${f}.jpg" alt="${p?esc(p[2]):'Foto del partido'}" loading="lazy">`}${p?`<span>${esc(short(p))}</span>`:''}</button>`}).join('')+`</div><a class="album" href="${ALB[m.album]}" target="_blank" rel="noopener">Ver el álbum completo →</a>`; }
  else s+=`<div class="empty">No hay fotos de este partido.</div>`;
@@ -601,8 +601,8 @@ function openGM(t,j,h,a){const e=MX[t]&&MX[t][j+'|'+h+'|'+a],r=LG[t].m.find(x=>x
  $('#gmb').innerHTML='<h4>'+esc(h)+' – '+esc(a)+'</h4><div class="sc">'+r[5]+' - '+r[6]+'</div><p class="meta">Jornada '+j+' · '+esc(r[1])+(r[2]?' · '+r[2]+' h':'')+(r[7]?' · '+esc(r[7]):'')+'</p>'+
  '<div class="cols"><div><h5>'+esc(h)+'</h5><h5 style="color:var(--ink)">⚽ Goles</h5>'+li(e[1],'')+(c[0].length?'<h5>🟨 Amarillas</h5>'+li(c[0],'🟨'):'')+(c[2].length?'<h5>🟥 Rojas</h5>'+li(c[2],'🟥'):'')+'</div>'+
  '<div><h5>'+esc(a)+'</h5><h5 style="color:var(--ink)">⚽ Goles</h5>'+li(e[2],'')+(c[1].length?'<h5>🟨 Amarillas</h5>'+li(c[1],'🟨'):'')+(c[3].length?'<h5>🟥 Rojas</h5>'+li(c[3],'🟥'):'')+'</div></div>'+
- (mis?'<p class="nt">En ProDeport faltan por asignar '+mis+(mis===1?' gol':' goles')+' a jugadores.</p>':'')+
- '<a class="src" href="https://jdmprodepor.com/'+fase+'/partido/'+e[0]+'" target="_blank" rel="noopener">Ver acta en ProDeport →</a>';
+ (mis?'<p class="nt">En ProDepor faltan por asignar '+mis+(mis===1?' gol':' goles')+' a jugadores.</p>':'')+
+ '<a class="src" href="https://jdmprodepor.com/'+fase+'/partido/'+e[0]+'" target="_blank" rel="noopener">Ver acta en ProDepor →</a>';
  $('#gm').classList.add('on');$('#gm').querySelector('.gb').scrollTop=0}
 function openLB(src){$('#lbi').src=src;$('#lb').classList.add('on')}
 $('#gmx').onclick=()=>$('#gm').classList.remove('on');$('#gm').onclick=e=>{if(e.target.id==='gm')$('#gm').classList.remove('on')};
