@@ -75,6 +75,13 @@ nav.tabs a[aria-current=true]{background:var(--grad);border-color:transparent;co
 .comp{text-align:center;margin:14px 0 10px;text-transform:uppercase;color:var(--rose);font-weight:700;font-size:17px}
 .next{position:relative;overflow:hidden;background:var(--grad);color:var(--on);border-radius:20px;padding:22px 18px;text-align:center}
 .next::after{content:"";position:absolute;inset:0;background:url(img/pattern.jpg) center/300px;opacity:.12;mix-blend-mode:screen;pointer-events:none}
+.next.wc{padding-top:62px}
+.next .cbg{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;object-position:center 30%;z-index:0}
+.next.wc::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(rgba(170,102,102,.45),rgba(146,84,84,.74) 55%,rgba(140,80,80,.8));pointer-events:none}
+.next .cbt{position:absolute;top:10px;right:10px;z-index:3;background:rgba(0,0,0,.45);color:#fff;border:0;border-radius:20px;padding:5px 12px;font:700 15px KC;text-transform:uppercase;backdrop-filter:blur(4px)}
+.next.wc .eyebrow{color:#fff;opacity:.92}.next.wc h2 em{color:#fff}
+.next.wc .eyebrow,.next.wc h2{text-shadow:0 1px 10px rgba(80,30,30,.55)}
+.next>.vs,.next>h2,.next>.when,.next>.small,.next>.cd,.next>.rvl,.next>.eyebrow{position:relative;z-index:2}
 .next .wm{position:absolute;right:-36px;bottom:-40px;width:180px;opacity:.16}
 .eyebrow{text-transform:uppercase;font-weight:700;color:var(--blush)}
 .next h2{font:italic 700 clamp(32px,9.5vw,52px)/.95 KC;text-transform:uppercase;margin:12px 0}
@@ -353,7 +360,7 @@ const ALB={lac:"https://adobe.ly/3Xbv8CO",dav:"https://adobe.ly/3VnwGt3",per:"ht
 const T={
 senior:{name:"Senior",comp:"Fútbol sala fin de semana · Liga · Grupo A",me:"Dulches FS",pos:"2º",of:9,pts:12,g:4,e:0,d:1,gf:33,gc:12,
  staff:[["Francisco Alcantud","Paco","s-c-paco"],["Pedro Fernández","","s-c-pedro"],["Agustín García","","s-c-agustin"],["Daniel Moreno","","s-c-daniel"]],
- next:{j:7,date:"Sáb 19 dic",time:"20:20",ven:"Pab. Feria",home:true,rival:"Barcelo United",rpos:1,rpts:16},
+ next:{j:7,date:"Sáb 19 dic",time:"20:20",ven:"Pab. Feria",home:true,rival:"Barcelo United",rpos:1,rpts:16,cartel:"img/cartel-senior-j7.jpg"},
  players:[["murad","1","Murad Ettaouil","","s-murad",5,1],["pablo","5","Pablo González","","",4],["urko","7","Urko Puche","","s-urko",3],["mohamed","8","Mohamed Benhammou","","s-mohammed",5],["mfernandez","9","Marcos Fernández","Rubio","s-marcos-rubio",5],["aiman","10","Aiman Enab","","s-aiman",2],["iker","11","Iker Triana","","s-iker-triana",4],["jesus","13","Jesús González","","s-jesus",2,1],["mgarcia","18","Marcos García","Marcola","s-marcos-garcia",5],["alberto","20","Alberto González","","",3],["alfonso","90","Alfonso Cifuentes","","s-alfonso",4],["mario","22","Mario García","","s-mario",4],["garvi","92","Marcos Garvi","","s-marcos-garvi",5]],
  matches:[
  {j:1,date:"Sáb 24 oct",time:"18:10",venue:"Pab. Universitario 2",home:false,rival:"V Faustino",gf:13,gc:1,goals:{garvi:5,mgarcia:2,aiman:2,mario:2,mohamed:1,mfernandez:1},
@@ -372,7 +379,7 @@ senior:{name:"Senior",comp:"Fútbol sala fin de semana · Liga · Grupo A",me:"D
  tnote:""},
 juvenil:{name:"Juvenil",comp:"Juvenil · 1ª fase de liga · Grupo A",me:"Dulches FS",pos:"3º",of:10,pts:12,g:4,e:0,d:1,gf:29,gc:19,
  staff:[["Giselle da Silva","","j-c-giselle","Entrenadora"],["Alfonso Cifuentes","","j-c-alfonso","Entrenador"],["Daniel Moreno","","s-c-daniel"]],
- next:{j:6,date:"Dom 20 dic",time:"09:20",ven:"Pab. Universitario 2",home:true,rival:"Víboras FS",rpos:1,rpts:15},
+ next:{j:6,date:"Dom 20 dic",time:"09:20",ven:"Pab. Universitario 2",home:true,rival:"Víboras FS",rpos:1,rpts:15,cartel:"img/cartel-juvenil-j6.jpg"},
  players:[["omar","6","Omar Álvarez","","j-omar",5,1],["jbezares","34","Jesús Bezares","Mini","j-mini",5],["cebrian","10","Alejandro Cebrián","","j-cebrian",4],["alvaro","80","Álvaro Díaz","","j-alvaro",5],["jgarcia","25","Jesús García","","j-jesus",5],["hugo","11","Hugo González","Curro","j-curro",5],["lucas","77","Lucas González","","j-lucas",5],["landete","3","Rafael Landete","","j-landete",4],["juanata","4","Juan Atanasio Martínez","Juanata","j-juanata",5],["david","7","David Moreno","","j-david",5],["moya","19","Alejandro Moya","","j-moya",4],["josemi","1","José Miguel Román","Josemi","j-josemi",5,1]],
  matches:[
  {j:1,date:"Sáb 7 nov",time:"18:15",venue:"Pab. Vereda",home:false,rival:"Lacasitos FS",gf:6,gc:5,goals:{lucas:3,alvaro:2,juanata:1},album:"lac",photos:[["j-j1-0",""],["j-j1-1","alvaro"],["j-j1-2","juanata"],["j-j1-3","alvaro"],["j-j1-4","lucas"],["j-j1-5","juanata"]],
@@ -443,7 +450,7 @@ function rivalView(t,sl){const d=T[t],ri=d.table.findIndex(r=>slug(r[0])===sl);i
 function teamView(t){
  const d=T[t],n=d.next,[h,a]=n.home?[d.me,n.rival]:[n.rival,d.me];
  let s=`<p class="comp">${d.comp}</p>
- <article class="next"><img class="wm" src="img/crest-w.png" alt=""><div class="eyebrow">Próximo partido · Jornada ${n.j}</div>
+ <article class="next${n.cartel?' wc':''}"><img class="wm" src="img/crest-w.png" alt="">${n.cartel?`<img class="cbg" src="${n.cartel}" alt="Cartel de la jornada ${n.j}" onclick="openLB(this.src)"><button class="cbt" type="button" onclick="openLB('${n.cartel}')">Ver cartel ⤢</button>`:''}<div class="eyebrow">Próximo partido · Jornada ${n.j}</div>
  <div class="vs">${crest(h,"lg wb")}${crest(a,"lg wb")}</div><h2><span>${h}</span><em>vs</em><span>${a}</span></h2><div class="when">${n.date}</div>
  <div class="small">${n.time?`${n.time} h · ${esc(n.ven)}`:"Hora y pabellón por confirmar"}</div><div class="small">${esc(n.rival)}: ${n.rpos}º con ${n.rpts} puntos</div><div class="cd" data-d="${n.date}" data-h="${n.time||''}"></div><a class="rvl" href="#${t}-t-${slug(n.rival)}">Ver al rival →</a></article>
  <div class="kpis">${[[d.pos,'de '+d.of],[d.pts,'puntos'],[`${d.g}-${d.e}-${d.d}`,'V · E · D'],[d.gf,'goles a favor'],[d.gc,'en contra']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`;
