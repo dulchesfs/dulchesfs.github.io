@@ -472,7 +472,7 @@ function teamView(t){
   const isL=m.j===lastJ,kk=t+'-j'+m.j;
   s+=`<a class="mc play${isL?' last':''}" href="#${t}-j${m.j}" style="text-decoration:none;color:inherit">${isL?'<div class="lastb">Último partido</div>':''}<div class="lg">Liga · J${m.j}</div><div class="pb">${m.date} · ${m.venue}</div>${mvSt(t+'-j'+m.j)===1?'<div class="mvtag">🏆 Vota al MVP</div>':''}
   <div class="sc"><b class="${us===0?'us':''}">${x}</b><b class="${us===1?'us':''}">${y}</b></div><div class="tm"><span>${crest(h)}${h}</span><span>${crest(a)}${a}</span></div>
-  <span class="res ${c}">${l}</span>${isL&&(VT[kk]||MV[kk])?`<div class="mv3" data-t="${t}" data-j="${m.j}"></div>`:''}<span class="cam">${m.photos?'📸 Crónica y galería':'Leer crónica'} →</span></a>`;
+  <span class="res ${c}">${l}</span>${isL&&mvSt(kk)===1?`<div class="mv3" data-t="${t}" data-j="${m.j}"></div>`:''}<span class="cam">${m.photos?'📸 Crónica y galería':'Leer crónica'} →</span></a>`;
  }
  s+=`</div><div class="jw">`+jornadasHTML(t)+`</div>`+ttl('Clasificación','liga')+`<div class="tw"><table><thead><tr><th>#</th><th>Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>Pts</th></tr></thead><tbody>`+
   d.table.map((r,i)=>`${r[0]===d.me?`<tr class="me"><td>${i+1}</td><td><span class="tc">${crest(r[0],'sm')}${r[0]}</span></td>`:`<tr class="lk" onclick="location.hash='${t}-t-${slug(r[0])}'"><td>${i+1}</td><td><a class="tl" href="#${t}-t-${slug(r[0])}" onclick="event.stopPropagation()">${crest(r[0],'sm')}${r[0]}</a></td>`}${r.slice(1,7).map(v=>`<td>${v}</td>`).join('')}<td><b>${r[7]}</b></td></tr>`).join('')+`</tbody></table></div>`;
