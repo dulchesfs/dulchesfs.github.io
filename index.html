@@ -483,8 +483,8 @@ function teamView(t){
  s+=ttl('Plantilla','26/27')+`<div class="squad">`+[...d.players].sort((a,b)=>(a[1]===''?999:+a[1])-(b[1]===''?999:+b[1])).map(p=>{const g=tot(t,p[0]);return `<button class="pc${p[6]?' gk':''}${(p[4]||'').endsWith('.webp')?' cut':''}${mvW(t,p[0])?' mvw':''}" onclick="location.hash='${t}-p-${p[0]}'">${mvW(t,p[0])?'<span class="mvbd">🏆 MVP J'+mvLast(t)+'</span>':''}${pimg(p)}<span class="num">${p[1]||''}</span><span class="lab"><b>${esc(p[3]||p[2])}</b><small>${p[3]?esc(p[2])+' · ':''}${g} ${g===1?'gol':'goles'}</small></span></button>`}).join('')+`</div><h4 class="sttl">Cuerpo técnico</h4><div class="squad">${d.staff.map(c=>`<div class="pc co"><img src="img/p-${c[2]}.jpg" alt="${esc(c[0])}" loading="lazy"><span class="lab"><b>${esc(c[1]||c[0])}</b><small>${c[1]?esc(c[0])+' · ':''}${c[3]||'Cuerpo técnico'}</small></span></div>`).join('')}</div>`;
   return s;
 }
-const VT={"senior-j7":1797723889982};/* votaciones MVP: "senior-j7":<ms límite>; abierta hasta esa hora (2 h), luego cerrada */
-const MV={};/* ganadores fijados a mano (opcional): "senior-j4":["garvi"] */
+const VT={"senior-j7":1797723000000};/* votaciones MVP: "senior-j7":<ms límite>; abierta hasta esa hora (2 h), luego cerrada */
+const MV={"senior-j7":["mario"]};/* ganadores fijados a mano (opcional): "senior-j4":["garvi"] */
 const MVA='https://abacus.jasoncameron.dev',MVN='dulchesfs-mvp-2627',mvk=(t,j,id)=>t+'-j'+j+'-'+id;
 const mvSt=k=>{const v=VT[k];if(!v)return 0;return Date.now()<v?1:2};
 const mvGet=k=>fetch(MVA+'/get/'+MVN+'/'+k).then(r=>r.ok?r.json().then(d=>d.value||0):0).catch(()=>-1);
