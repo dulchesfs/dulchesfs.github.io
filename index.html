@@ -309,7 +309,14 @@ h3.ttl,.uh,.next,.mh{scroll-margin-top:76px}
 .mvb{display:block;margin:6px auto 0;background:var(--grad);color:#fff;border-radius:30px;padding:10px 26px;font-weight:700;text-transform:uppercase;font-size:17px}.mvb:disabled{opacity:.45}
 .mvr{display:grid;gap:8px;margin-top:10px}.mvrow{display:flex;align-items:center;gap:10px}.mvrow.me .mvbar span{font-weight:700}
 .mvbar{flex:1;position:relative;background:var(--bg);border-radius:10px;height:34px;overflow:hidden}.mvbar i{position:absolute;left:0;top:0;bottom:0;background:var(--blush);border-radius:10px}.mvbar span{position:relative;z-index:1;display:block;line-height:34px;padding-left:10px;text-transform:uppercase;font-size:15px;white-space:nowrap}
-.mvrow b{min-width:22px;text-align:right}.mvtag{margin:6px auto 0;display:inline-block;background:var(--grad);color:#fff;border-radius:30px;padding:3px 12px;font-size:13px;text-transform:uppercase;font-weight:700}
+.mvrow b{min-width:22px;text-align:right}.rail>.mc.last{flex-basis:78%;border-color:var(--rose);background:linear-gradient(var(--white),var(--white)) padding-box}
+.lastb{align-self:center;background:var(--grad);color:#fff;border-radius:30px;padding:3px 14px;font-size:13px;text-transform:uppercase;font-weight:700;margin-bottom:2px}
+.mv3{text-align:left;margin:6px 4px 2px;font-size:14px}
+.mv3 .mvh{text-align:center;font-weight:700;text-transform:uppercase;font-size:13px;color:var(--rose);margin-bottom:5px}
+.mvq{position:relative;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 8px;border-radius:8px;background:var(--blush);margin-top:3px;overflow:hidden;font-weight:700}
+.mvq i{position:absolute;left:0;top:0;bottom:0;background:var(--rose);opacity:.28;border-radius:8px}
+.mvq span,.mvq b{position:relative;z-index:1}
+.mvtag{margin:6px auto 0;display:inline-block;background:var(--grad);color:#fff;border-radius:30px;padding:3px 12px;font-size:13px;text-transform:uppercase;font-weight:700}
 .mvo .ph,.mvrow .ph{display:grid;place-items:center;overflow:hidden}
 .mvo .ph img,.mvrow .ph img{background:none;width:62%;height:auto;opacity:.85;border-radius:0}
 html.dk{--ttl:#ffe1e0;--white:#241818;--bg:#171010;--blush:#2f2020;--ink:#f6dede;--mauve:#d9a8a8;--rose:#c98a8a;--grad:linear-gradient(140deg,#8d6262,#b87474);color-scheme:dark}
@@ -456,14 +463,16 @@ function teamView(t){
  <div class="small">${n.time?`${n.time} h · ${esc(n.ven)}`:"Hora y pabellón por confirmar"}</div><div class="small">${esc(n.rival)}: ${n.rpos}º con ${n.rpts} puntos</div><div class="cd" data-d="${n.date}" data-h="${n.time||''}"></div><a class="rvl" href="#${t}-t-${slug(n.rival)}">Ver al rival →</a></article>
  <div class="kpis">${[[d.pos,'de '+d.of],[d.pts,'puntos'],[`${d.g}-${d.e}-${d.d}`,'V · E · D'],[d.gf,'goles a favor'],[d.gc,'en contra']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>`;
  s+=ttl('Partidos','calendario')+`<p class="hint">Desliza y toca un partido para ver su crónica${''} y fotos.</p><div class="rail">`;
+ const lastJ=Math.max(0,...d.matches.filter(m=>!m.rest&&m.gf!=null).map(m=>m.j));
  for(const m of d.matches){
   if(m.rest){s+=`<div class="mc rest"><div class="lg">Jornada ${m.j}</div><div class="pend">Descanso</div><div class="pb">${m.date}</div></div>`;continue}
   const [h,a]=names(t,m);
   if(m.gf==null){s+=`<div class="mc"><div class="lg">Liga · J${m.j}</div><div class="pb">${m.date} · hora por confirmar</div><div class="pend">vs</div><div class="tm"><span>${crest(h)}${h}</span><span>${crest(a)}${a}</span></div></div>`;continue}
   const [x,y]=score(m),[c,l]=res(m),us=m.home?0:1;
-  s+=`<a class="mc play" href="#${t}-j${m.j}" style="text-decoration:none;color:inherit"><div class="lg">Liga · J${m.j}</div><div class="pb">${m.date} · ${m.venue}</div>${mvSt(t+'-j'+m.j)===1?'<div class="mvtag">🏆 Vota al MVP</div>':''}
+  const isL=m.j===lastJ,kk=t+'-j'+m.j;
+  s+=`<a class="mc play${isL?' last':''}" href="#${t}-j${m.j}" style="text-decoration:none;color:inherit">${isL?'<div class="lastb">Último partido</div>':''}<div class="lg">Liga · J${m.j}</div><div class="pb">${m.date} · ${m.venue}</div>${mvSt(t+'-j'+m.j)===1?'<div class="mvtag">🏆 Vota al MVP</div>':''}
   <div class="sc"><b class="${us===0?'us':''}">${x}</b><b class="${us===1?'us':''}">${y}</b></div><div class="tm"><span>${crest(h)}${h}</span><span>${crest(a)}${a}</span></div>
-  <span class="res ${c}">${l}</span><span class="cam">${m.photos?'📸 Crónica y galería':'Leer crónica'} →</span></a>`;
+  <span class="res ${c}">${l}</span>${isL&&(VT[kk]||MV[kk])?`<div class="mv3" data-t="${t}" data-j="${m.j}"></div>`:''}<span class="cam">${m.photos?'📸 Crónica y galería':'Leer crónica'} →</span></a>`;
  }
  s+=`</div><div class="jw">`+jornadasHTML(t)+`</div>`+ttl('Clasificación','liga')+`<div class="tw"><table><thead><tr><th>#</th><th>Equipo</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>Pts</th></tr></thead><tbody>`+
   d.table.map((r,i)=>`${r[0]===d.me?`<tr class="me"><td>${i+1}</td><td><span class="tc">${crest(r[0],'sm')}${r[0]}</span></td>`:`<tr class="lk" onclick="location.hash='${t}-t-${slug(r[0])}'"><td>${i+1}</td><td><a class="tl" href="#${t}-t-${slug(r[0])}" onclick="event.stopPropagation()">${crest(r[0],'sm')}${r[0]}</a></td>`}${r.slice(1,7).map(v=>`<td>${v}</td>`).join('')}<td><b>${r[7]}</b></td></tr>`).join('')+`</tbody></table></div>`;
@@ -585,9 +594,19 @@ const CUPS=[
 const cupHTML=c=>`<article class="cup ${c.cls}"><div class="cv"><img src="img/${c.cv}.jpg" alt="${c.t} ${c.sub}" loading="lazy"><span class="tag">${c.tag}</span></div><div class="bd"><h4>${c.t}<span>${c.sub}</span></h4><p>${c.p}</p><div class="th">${c.ph.map(f=>`<button onclick="openLB('img/${f}.jpg')"><img src="img/${f}.jpg" alt="Foto de la ${c.t}" loading="lazy"></button>`).join('')}</div><a class="ig" href="https://www.instagram.com/dulchesfs/p/${c.ig}/" target="_blank" rel="noopener">Ver en Instagram →</a></div></article>`;
 $('#cups').innerHTML=CUPS.filter(c=>c.cls!=='b').map(cupHTML).join('');
 $('#cupsj').innerHTML=CUPS.filter(c=>c.cls==='b').map(cupHTML).join('');
+function railInit(){const r=document.querySelector('#team .rail');if(!r)return;const l=r.querySelector('.mc.last');
+ if(l)r.scrollLeft+=l.getBoundingClientRect().left-r.getBoundingClientRect().left-2;
+ const b=r.querySelector('.mv3');if(b)mv3Draw(b)}
+async function mv3Draw(el){const t=el.dataset.t,j=+el.dataset.j,k=t+'-j'+j,d=T[t],st=mvSt(k);
+ const vals=await Promise.all(d.players.map(p=>mvGet(mvk(t,j,p[0]))));
+ if(vals.some(v=>v<0)){el.remove();return}
+ const tot=vals.reduce((a,b)=>a+b,0);
+ if(!tot){el.innerHTML='<div class="mvh">🏆 MVP · aún sin votos</div>';return}
+ const rows=d.players.map((p,i)=>[p,vals[i]]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3),mx=rows[0][1];
+ el.innerHTML='<div class="mvh">🏆 MVP · '+(st===1?'votación abierta':'votación cerrada')+' · '+tot+' '+(tot===1?'voto':'votos')+'</div>'+rows.map(([p,v])=>'<div class="mvq"><span>'+(st!==1&&v===mx?'👑 ':'')+esc(short(p))+'</span><i style="width:'+Math.max(v/tot*100,8)+'%"></i><b>'+v+'</b></div>').join('')}
 function route(){
  const hsh=location.hash.slice(1); const mm=hsh.match(/^(senior|juvenil)(?:-j(\d+)|-p-([a-z]+)|-t-([a-z0-9-]+))?$/); const t=mm?mm[1]:'senior';
- $('#team').innerHTML=teamView(t); cdTick();
+ $('#team').innerHTML=teamView(t); cdTick(); railInit();
  document.querySelector('section[aria-label="Palmarés"]').hidden=(t==='juvenil'); $('#paljuv').hidden=(t!=='juvenil');
  document.querySelectorAll('nav.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+t));
  let ov=null; if(mm&&mm[2]) ov=matchView(t,+mm[2]); else if(mm&&mm[3]) ov=playerView(t,mm[3]); else if(mm&&mm[4]) ov=rivalView(t,mm[4]);
